@@ -1,7 +1,7 @@
 {
   "scenario_id": "s1",
   "status": "feasible",
-  "destination": "ETH",
+  "destination": "LON",
   "traveler_ids": [
     "noa",
     "dana",
@@ -11,7 +11,7 @@
   ],
   "transport": [
     {
-      "transport_id": "T-ETH-F1",
+      "transport_id": "T-LON-F1",
       "date": "2027-03-07",
       "traveler_ids": [
         "noa",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "transport_id": "T-ETH-R1",
+      "transport_id": "T-LON-R1",
       "date": "2027-03-11",
       "traveler_ids": [
         "noa",
@@ -35,7 +35,7 @@
   ],
   "lodging": [
     {
-      "hotel_id": "H-ETH-1",
+      "hotel_id": "H-LON-1",
       "check_in": "2027-03-07",
       "check_out": "2027-03-11",
       "rooms": [
@@ -62,15 +62,26 @@
       ]
     }
   ],
-  "documents": [],
+  "documents": [
+    {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
   "days": [
     {
       "date": "2027-03-07",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "11:00",
-          "end": "14:00",
+          "activity_id": "A-LON-01",
+          "start": "11:45",
+          "end": "14:45",
           "traveler_ids": [
             "noa",
             "dana",
@@ -80,9 +91,9 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "14:30",
-          "end": "16:00",
+          "activity_id": "A-LON-05",
+          "start": "15:30",
+          "end": "17:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -92,24 +103,10 @@
           ]
         },
         {
-          "activity_id": "A-ETH-04",
-          "start": "17:00",
-          "end": "19:00",
+          "activity_id": "A-LON-08",
+          "start": "20:00",
+          "end": "22:30",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
             "itai",
             "ran",
             "yael"
@@ -121,20 +118,9 @@
       "date": "2027-03-08",
       "items": [
         {
-          "activity_id": "A-ETH-03",
-          "start": "09:00",
-          "end": "11:00",
-          "traveler_ids": [
-            "noa",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-08",
-          "start": "11:30",
-          "end": "13:30",
+          "activity_id": "A-LON-01",
+          "start": "10:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -144,9 +130,9 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "14:00",
-          "end": "15:30",
+          "activity_id": "A-LON-02",
+          "start": "13:30",
+          "end": "16:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -156,9 +142,9 @@
           ]
         },
         {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
+          "activity_id": "A-LON-05",
+          "start": "17:00",
+          "end": "18:30",
           "traveler_ids": [
             "noa",
             "dana",
@@ -173,9 +159,9 @@
       "date": "2027-03-09",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
+          "activity_id": "A-LON-04",
+          "start": "10:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -185,20 +171,8 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-08",
-          "start": "14:30",
+          "activity_id": "A-LON-02",
+          "start": "13:30",
           "end": "16:30",
           "traveler_ids": [
             "noa",
@@ -209,11 +183,10 @@
           ]
         },
         {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
+          "activity_id": "A-LON-07",
+          "start": "19:30",
+          "end": "22:30",
           "traveler_ids": [
-            "noa",
             "dana",
             "itai",
             "ran",
@@ -226,9 +199,9 @@
       "date": "2027-03-10",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
+          "activity_id": "A-LON-01",
+          "start": "10:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -238,35 +211,10 @@
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "12:30",
-          "end": "14:00",
+          "activity_id": "A-LON-09",
+          "start": "13:30",
+          "end": "15:30",
           "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-08",
-          "start": "14:30",
-          "end": "16:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "noa",
             "dana",
             "itai",
             "ran",
@@ -282,38 +230,68 @@
   ],
   "tradeoffs": [
     {
-      "traveler_id": "all",
-      "issue": "בחירת יעד מול אתונה",
-      "decision": "נבחרה אילת (ETH)",
-      "reason": "אתונה נפסלה מכיוון שהדרכון של יעל פג תוקף ואינו עומד בדרישת המינימום, עם סך בסיסי של 13,285 ILS."
+      "traveler_id": "",
+      "issue": "בחירת יעד מול אילת (ETH)",
+      "decision": "נבחרה לונדון (LON) על פני אילת",
+      "reason": "לונדון נבחרה מכיוון שהתקציב הקבוצתי מאפשר זאת ונותן חוויית חו\"ל מלאה."
     },
     {
-      "traveler_id": "all",
-      "issue": "בחירת יעד מול לונדון",
-      "decision": "נבחרה אילת (ETH)",
-      "reason": "לונדון יקרה משמעותית עם סך בסיסי של 26,625 ILS לעומת 12,400 ILS באילת, ולכן אילת נבחרה כדי להשאיר תקציב פנוי לפעילויות במסגרת התקציב הקבוצתי."
+      "traveler_id": "",
+      "issue": "בחירת יעד מול אתונה (ATH)",
+      "decision": "נבחרה לונדון (LON) על פני אתונה",
+      "reason": "אתונה נפסלה בשל אי-עמידה בתנאי הדרכון של יעל (legal_and_affordable = false), בעוד שלונדון חוקית לחלוטין ועומדת בכל הדרישות."
     },
     {
-      "traveler_id": "itai",
-      "issue": "משאלה שלא נענתה",
-      "decision": "נבחרה אילת",
-      "reason": "איתי ביקש חיי לילה, אך אילת אינה מספקת מענה מלא למשאלה זו בהשוואה ליעדים כמו לונדון או אתונה, אך היא עומדת בכלל התקציב והמגבלות."
+      "traveler_id": "noa",
+      "issue": "משאלת שקט בלינה",
+      "decision": "הלינה שנבחרה היא במלון קינגס קרוס (H-LON-1)",
+      "reason": "משאלת השקט של נועה לא נענה משום שמן H-LON-1 מוגדר כ-quiet: false (אין מלונות שקטים זמינים שעונים על שאר דרישות הקבוצה במסגרת התקציב)."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "משאלת שקט בארוחה במסעדה ההודית",
+      "decision": "נועה משתתפת במסעדה ההודית הצמחונית (A-LON-05)",
+      "reason": "משאלת השקט של נועה לא נענה משום שפעילות A-LON-05 מוגדרת כ-quiet: false, אך היא משתתפת בה כיוון שמדובר בארוחה משותפת שאינה ניתנת להפרדה."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "משאלת שקט בשייט בתמזה",
+      "decision": "נועה לא משתתפת בשייט בתמזה (A-LON-09)",
+      "reason": "נועה אינה משתתפת בפעילות A-LON-09 משום שהפעילות מוגדרת כ-quiet: false, והיא בחרה להימנע ממנה כדי לשמור על משאלת השקט שלה."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "משאלת שקט בשוק קמדן",
+      "decision": "נועה לא משתתפת בשוק קמדן (A-LON-10)",
+      "reason": "נועה אינה משתתפת בפעילות A-LON-10 משום שהפעילות מוגדרת כ-quiet: false, והיא בחרה להימנע ממנה כדי לשמור על משאלת השקט שלה."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "משאלת שקט במופע בווסט אנד",
+      "decision": "נועה לא משתתפת במופע בווסט אנד (A-LON-07)",
+      "reason": "נועה אינה משתתפת בפעילות A-LON-07 משום שהפעילות מוגדרת כ-quiet: false, והיא בחרה להימנע ממנה כדי לשמור על משאלת השקט שלה."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "משאלת שקט בבר קוקטיילים",
+      "decision": "נועה לא משתתפת בבר קוקטיילים בסוהו (A-LON-08)",
+      "reason": "נועה אינה משתתפת בפעילות A-LON-08 משום שהפעילות מוגדרת כ-quiet: false, והיא בחרה להימנע ממנה כדי לשמור על משאלת השקט שלה."
     },
     {
       "traveler_id": "dana",
-      "issue": "השתתפות בפעילות המצפה התת-ימי",
-      "decision": "דנה לא השתתפה בפעילות A-ETH-03 ביום 2027-03-08",
-      "reason": "לדנה יש מגבלה של עד 10 מדרגות (max_steps), ולפעילות זו יש 40 מדרגות ספירלה, ולכן היא לא נכללה בה לפי הגדרת allowed_slots."
+      "issue": "השתתפות בפעילות ערב",
+      "decision": "דנה לא משתתפת במופע בווסט אנד ובבר קוקטיילים בסוהו (A-LON-07, A-LON-08)",
+      "reason": "דנה לא משתתפת בפעילויות אלו משום שהיא ברשימת ה-not_for או בשל מגבלת המדרגות שלה (max_steps: 10)."
     }
   ],
   "budget": {
-    "total": 21255,
+    "total": 31585,
     "by_category": {
-      "transport": 2800,
-      "lodging": 9600,
-      "activities": 8855,
-      "documents": 0,
-      "local_transport": 0
+      "transport": 14500,
+      "lodging": 10000,
+      "activities": 4960,
+      "documents": 375,
+      "local_transport": 1750
     }
   }
 }

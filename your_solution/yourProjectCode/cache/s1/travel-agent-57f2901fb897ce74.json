@@ -1,0 +1,166 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "route",
+  "round": 1,
+  "scenario": {
+   "scenario_id": "s1",
+   "title": "תרחיש 1: יוצאים לדרך",
+   "story": "הנהלת הסטארטאפ הייתה נדיבה והקצתה תקציב גדול. הצוות יוצא ביום ראשון וחוזר ביום חמישי, בלי שבת באמצע. כל היעדים בחבילה עומדים לבחירה.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 38000,
+   "abroad_only": false,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 8000,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "relaxes": [],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "comparison_prices": [
+   {
+    "destination": "ETH",
+    "option_base_total": 12400,
+    "min_base_total": 6240,
+    "legal_and_affordable": true,
+    "why_not": []
+   },
+   {
+    "destination": "ATH",
+    "option_base_total": 13285,
+    "min_base_total": 11205,
+    "legal_and_affordable": false,
+    "why_not": [
+     "אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11"
+    ]
+   },
+   {
+    "destination": "LON",
+    "option_base_total": 26625,
+    "min_base_total": 21305,
+    "legal_and_affordable": true,
+    "why_not": []
+   }
+  ],
+  "budget": {
+   "action": "approve",
+   "violations": []
+  },
+  "critic": {
+   "action": "veto",
+   "issues": [
+    {
+     "source": "tool",
+     "problem": "activity: A-LON-10 פתוחה 10:00-18:00 ביום רביעי, והתוכנית 16:00-19:00"
+    },
+    {
+     "source": "tool",
+     "problem": "wish: חסר ב-tradeoffs של noa רישום שA-LON-05 אינו שקט, עם המילים \"לא נענה\", המזהה והסיבה"
+    },
+    {
+     "source": "tool",
+     "problem": "wish: נועה ביקשה/ביקש שקט ומשובצת/משובץ ל-A-LON-07 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)"
+    },
+    {
+     "source": "tool",
+     "problem": "wish: נועה ביקשה/ביקש שקט ומשובצת/משובץ ל-A-LON-08 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)"
+    },
+    {
+     "source": "tool",
+     "problem": "wish: נועה ביקשה/ביקש שקט ומשובצת/משובץ ל-A-LON-09 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)"
+    },
+    {
+     "source": "tool",
+     "problem": "wish: נועה ביקשה/ביקש שקט ומשובצת/משובץ ל-A-LON-10 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)"
+    },
+    {
+     "problem": "הטענה בסעיף הטרייד-אוף שגויה ביחס למחיר הבסיס של אילת, שכן לפי נתוני ההשוואה מחיר הבסיס הוא 12,400 ולא כפי שצוין בטענה אחרת.",
+     "quote": "לונדון נבחרה למרות שהיא יקרה יותר (סך בסיס 26,625 ILS לעומת 12,400 ILS באילת)",
+     "proof": "comparison_prices.destination: ETH",
+     "source": "model"
+    }
+   ]
+  }
+ },
+ "response": {
+  "messages": [
+   {
+    "to": "itinerary",
+    "request": "נמצאו בעיות הדורשות את טיפולך: פעילות: A-LON-10 פתוחה 10:00-18:00 ביום רביעי, והתוכנית 16:00-19:00. משאלות: חסר ב-tradeoffs של noa רישום שA-LON-05 אינו שקט, עם המילים \"לא נענה\", המזהה והסיבה. נועה ביקשה שקט ומשובצת ל-A-LON-07 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ). נועה ביקשה שקט ומשובצת ל-A-LON-08 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ). נועה ביקשה שקט ומשובצת ל-A-LON-09 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ). נועה ביקשה שקט ומשובצת ל-A-LON-10 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ). טענת טרייד-אוף שגויה: \"לונדון נבחרה למרות שהיא יקרה יותר (סך בסיס 26,625 ILS לעומת 12,400 ILS באילת)\"."
+   }
+  ],
+  "summary": "הבקר הטיל וטו עקב אי-התאמות בלוחות זמנים של פעילויות, שיבוץ נועה בניגוד לבקשת השקט שלה, חסך ברישום בטרייד-אופים, וטענת טרייד-אוף שגויה. התיקונים הועברו לטיפול מומחה לוח הזמנים."
+ }
+}

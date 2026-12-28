@@ -71,6 +71,8 @@ def itinerary(sid, choice, extra=None, cache=None):
     payload = {"scenario": scenario(sid), "calendar": calendar(sid), "windows": windows, "rules": rules,
                "allowed_slots": allowed_slots(sid, city, windows),
                "choice": choice, "transport": transport,
+               "hotels": [h for h in data("hotels") if h["city"] == city],
+               "quiet_hotels_in_city": [h["id"] for h in data("hotels") if h["city"] == city and h["quiet"]],
                "activities": [a for a in data("activities") if a["city"] == city]}
     payload.update(extra or {})
     return call_model("itinerary", payload, cache)

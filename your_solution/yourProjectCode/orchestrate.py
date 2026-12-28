@@ -4,10 +4,10 @@ Usage (from repo root):  py your_solution/yourProjectCode/orchestrate.py s2
 Model answers are cached in yourProjectCode/cache/<scenario>/, so a rerun continues where it stopped.
 Exit code 3 means the Gemini quota is exhausted.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 import agents, budget
-from common import HERE, ROOT, QuotaExhausted, data, scenario, wish_checks
+from common import HERE, ROOT, QuotaExhausted, data, hard_checks, scenario, wish_checks
 
 MAX_ROUNDS = 3
 OUTPUTS = ROOT / "your_solution/outputs"
@@ -67,6 +67,35 @@ def compare(run):
     return out, priced
 
 
+def base_failures(sid, choice, relax):
+    """Hard constraints that transport, lodging and documents break on their own, with no activities."""
+    fails = hard_checks(sid, dict(choice, days=[]), relax)["failures"]
+    return [f for f in fails if "budget.total" not in f]
+
+
+def revise_choice(run, choice, draft, context, requests, relax, round_no, extra):
+    """Ask for a fix. A fix that breaks a hard constraint is rejected and sent back once with the reason."""
+    shape = lambda f: re.sub(r"\d+", "", f)  # the same failure with a different amount is not a new one
+    known = {shape(f) for f in base_failures(run.sid, choice, relax)}
+    payload = dict(context, mode="revise", fixed_destination=choice["destination"], previous=choice,
+                   requests=requests)
+    for attempt in (1, 2):
+        out, _ = agents.destination_logistics(run.sid, payload, cache=run.cache)
+        revised = as_choice(out, choice["destination"], context["traveler_ids"])
+        run.log("destination_logistics", "revise", out.get("summary", "עדכן תחבורה ולינה"),
+                round_no, to="travel_agent", **extra)
+        if revised["destination"] != choice["destination"]:
+            reasons = [f"היעד נקבע כבר ל-{choice['destination']} ואסור להעביר ל-{revised['destination']}"]
+        else:
+            reasons = [f for f in base_failures(run.sid, revised, relax) if shape(f) not in known]
+        if not reasons:
+            return revised, out.get("tradeoffs", draft)
+        run.log("travel_agent", "revise", "התיקון נדחה והבחירה הקודמת נשארת: " + " | ".join(reasons),
+                round_no, **({"to": "destination_logistics"} if attempt == 1 else {}), **extra)
+        payload = dict(payload, rejected_revision=revised, rejection_reasons=reasons)
+    return choice, draft
+
+
 def team_loop(run, choice, draft, relax=(), alt=None):
     """Build a plan in up to MAX_ROUNDS rounds. Returns (plan, open critic issues) or (None, failures)."""
     extra = {} if alt is None else {"alternative": alt}
@@ -75,18 +104,8 @@ def team_loop(run, choice, draft, relax=(), alt=None):
     best, previous, requests, failures = None, None, {}, []
     for round_no in range(1, MAX_ROUNDS + 1):
         if requests.get("destination-logistics"):
-            out, _ = agents.destination_logistics(run.sid, dict(
-                context, mode="revise", fixed_destination=choice["destination"], previous=choice,
-                requests=requests["destination-logistics"]), cache=run.cache)
-            revised = as_choice(out, choice["destination"], ids)
-            run.log("destination_logistics", "revise", out.get("summary", "עדכן תחבורה ולינה"),
-                    round_no, to="travel_agent", **extra)
-            if revised["destination"] == choice["destination"]:
-                choice, draft = revised, out.get("tradeoffs", draft)
-            else:  # the destination was settled before the loop; a revision may not move it
-                run.log("travel_agent", "revise",
-                        f"לא מקבל את מעבר היעד ל-{revised['destination']}: היעד נשאר {choice['destination']}",
-                        round_no, to="destination_logistics", **extra)
+            choice, draft = revise_choice(run, choice, draft, context, requests["destination-logistics"],
+                                          relax, round_no, extra)
 
         # budget room for activities, from the budget agent
         base = budget.run({"scenario_id": run.sid, "relax": list(relax),

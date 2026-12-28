@@ -87,6 +87,11 @@ def wish_checks(sid, plan, relax=()):
                     if not h or h["quiet"] or tid not in room.get("traveler_ids", []):
                         continue
                     loud[h["id"]] = False
+                    if not any(q["city"] == h["city"] and q["quiet"] for q in w.hotels.values()):
+                        if not any(h["id"] in n and re.search(UNMET, n) for n in notes):
+                            out.append(f"wish: אין ביעד {h['city']} אף מלון שקט. לרשום ב-tradeoffs של {tid} "
+                                       f"שהשקט לא נענה ב-{h['id']} כי אין מלון שקט")
+                        continue
                     for quiet in (q for q in w.hotels.values() if q["city"] == h["city"] and q["quiet"]):
                         moved = copy.deepcopy(plan)
                         moved["lodging"][n]["rooms"].pop(k)
@@ -99,7 +104,10 @@ def wish_checks(sid, plan, relax=()):
                 if avoidable:
                     out.append(f"wish: {name} ביקשה/ביקש שקט ומשובצת/משובץ ל-{item_id} (quiet: false). "
                                f"להוציא את {tid} מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)")
-                elif not any(item_id in n and re.search(UNMET, n) for n in notes):
+                elif item_id not in w.hotels or any(q["city"] == w.hotels[item_id]["city"] and q["quiet"]
+                                                    for q in w.hotels.values()):
+                    if any(item_id in n and re.search(UNMET, n) for n in notes):
+                        continue
                     out.append(f"wish: חסר ב-tradeoffs של {tid} רישום ש{item_id} אינו שקט, "
                                f"עם המילים \"לא נענה\", המזהה והסיבה")
             for n in notes:
@@ -108,7 +116,8 @@ def wish_checks(sid, plan, relax=()):
                 if loud and re.search(MET, n):
                     out.append(f"wish: tradeoff של {tid} טוען שרצון השקט סופק, אבל {', '.join(sorted(loud))} אינם שקטים")
                 absent = [i for i, a in w.acts.items() if i in n and not a["quiet"] and i not in loud]
-                if absent and re.search(UNMET, n):
+                # only when the note rests on nothing the traveler actually has
+                if absent and not any(i in n for i in loud) and re.search(UNMET, n):
                     out.append(f"wish: tradeoff של {tid} טוען שהשקט לא נענה בגלל {', '.join(absent)}, "
                                f"אבל {tid} לא משתתף/ת שם. למחוק או לתקן")
 

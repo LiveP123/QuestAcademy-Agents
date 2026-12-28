@@ -1,0 +1,158 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "route",
+  "round": 2,
+  "scenario": {
+   "scenario_id": "s1",
+   "title": "תרחיש 1: יוצאים לדרך",
+   "story": "הנהלת הסטארטאפ הייתה נדיבה והקצתה תקציב גדול. הצוות יוצא ביום ראשון וחוזר ביום חמישי, בלי שבת באמצע. כל היעדים בחבילה עומדים לבחירה.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 38000,
+   "abroad_only": false,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 8000,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "relaxes": [],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "comparison_prices": [
+   {
+    "destination": "ETH",
+    "option_base_total": 12400,
+    "min_base_total": 6240,
+    "legal_and_affordable": true,
+    "why_not": []
+   },
+   {
+    "destination": "ATH",
+    "option_base_total": 13285,
+    "min_base_total": 11205,
+    "legal_and_affordable": false,
+    "why_not": [
+     "אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11"
+    ]
+   },
+   {
+    "destination": "LON",
+    "option_base_total": 26625,
+    "min_base_total": 21305,
+    "legal_and_affordable": true,
+    "why_not": []
+   }
+  ],
+  "budget": {
+   "action": "approve",
+   "violations": []
+  },
+  "critic": {
+   "action": "veto",
+   "issues": [
+    {
+     "source": "tool",
+     "problem": "overlap: דנה בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: איתי בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: רן בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: יעל בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10"
+    },
+    {
+     "problem": "דנה נדרשת לעלות 14 מדרגות בבר הקוקטיילים, למרות שיש לה מגבלה של עד 10 מדרגות בלבד.",
+     "quote": "דנה לא משתתפת בפעילויות אלו משום שהיא ברשימת ה-not_for או בשל מגבלת המדרגות שלה (max_steps: 10).",
+     "proof": "A-LON-08: steps = 14",
+     "source": "model"
+    }
+   ]
+  }
+ },
+ "response": {
+  "messages": [
+   {
+    "to": "itinerary",
+    "request": "יש בעיות בלוח הזמנים ובפעילויות שדורשות תיקון: 1. overlap: דנה בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10. 2. overlap: איתי בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10. 3. overlap: רן בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10. 4. overlap: יעל בשתי פעילויות באותו זמן (A-LON-09, A-LON-10) ב-2027-03-10. 5. 'דנה נדרשת לעלות 14 מדרגות בבר הקוקטיילים, למרות שיש לה מגבלה של עד 10 מדרגות בלבד.' ציטוט: 'דנה לא משתתפת בפעילויות אלו משום שהיא ברשימת ה-not_for או בשל מגבלת המדרגות שלה (max_steps: 10).' מזהה בעיה: A-LON-08: steps = 14."
+   }
+  ],
+  "summary": "הביקורת הטילה וטו בשל חפיפה בפעילויות ב-10.03.2027 וחריגה ממגבלת המדרגות של דנה בפעילות A-LON-08. העברתי את הבעיות לטיפול מומחה לוח הזמנים (itinerary)."
+ }
+}

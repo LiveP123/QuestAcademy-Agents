@@ -2,7 +2,7 @@
   "options": [
     {
       "destination": "ETH",
-      "assessment": "חבילה מלאה לאילת הכוללת טיסות, לינה במלון ים סוף המתאים למגבלות המדרגות של דנה (0 מדרגות), וללא דרישות דרכון מיוחדות.",
+      "assessment": "חבילה תקינה לחלוטין. הטיסות והמלון מתאימים לכל דרישות המשתתפים כולל מגבלת המדרגות של דנה (0 מדרגות במלון H-ETH-1).",
       "transport": [
         {
           "transport_id": "T-ETH-F1",
@@ -34,22 +34,22 @@
           "check_out": "2027-03-25",
           "rooms": [
             {
-              "room_type": "double",
-              "traveler_ids": [
-                "noa",
-                "dana"
-              ]
-            },
-            {
-              "room_type": "double",
-              "traveler_ids": [
-                "itai",
-                "ran"
-              ]
-            },
-            {
               "room_type": "single",
               "traveler_ids": [
+                "noa"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "dana",
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
                 "yael"
               ]
             }
@@ -60,7 +60,7 @@
     },
     {
       "destination": "ATH",
-      "assessment": "חבילה לאתונה הכוללת טיסות, לינה במלון מטרופוליס המתאים למגבלות המדרגות של דנה (3 מדרגות). ליעל יש בעיית תוקף דרכון שפג ב-20 במאי 2027 (נדרשים 3 חודשים לאחר היציאה ב-25 במרץ 2027).",
+      "assessment": "החבילה לא עומדת בתנאי הדרכון של יעל (פג תוקף ב-20.05.2027, ונדרשים 3 חודשים נוספים לאחר היציאה ביוון). כמו כן, המלון הנבחר כולל 28 מדרגות ולכן אינו מתאים לדנה.",
       "transport": [
         {
           "transport_id": "T-ATH-F1",
@@ -87,27 +87,27 @@
       ],
       "lodging": [
         {
-          "hotel_id": "H-ATH-2",
+          "hotel_id": "H-ATH-1",
           "check_in": "2027-03-21",
           "check_out": "2027-03-25",
           "rooms": [
             {
-              "room_type": "double",
-              "traveler_ids": [
-                "noa",
-                "dana"
-              ]
-            },
-            {
-              "room_type": "double",
-              "traveler_ids": [
-                "itai",
-                "ran"
-              ]
-            },
-            {
               "room_type": "single",
               "traveler_ids": [
+                "noa"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "dana",
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
                 "yael"
               ]
             }
@@ -118,7 +118,7 @@
     },
     {
       "destination": "LON",
-      "assessment": "חבילה ללונדון הכוללת טיסות, לינה במלון קינגס קרוס (2 מדרגות), ואישור כניסה אלקטרוני (ETA) לכל הנוסעים.",
+      "assessment": "החבילה דורשת אישור כניסה אלקטרוני (ETA) לכל המטיילים ודרכון תקף עד סוף השהות. בנוסף, המלון הנבחר כולל 18 מדרגות שאינן עומדות במגבלה של דנה.",
       "transport": [
         {
           "transport_id": "T-LON-F1",
@@ -145,27 +145,27 @@
       ],
       "lodging": [
         {
-          "hotel_id": "H-LON-1",
+          "hotel_id": "H-LON-2",
           "check_in": "2027-03-21",
           "check_out": "2027-03-25",
           "rooms": [
             {
-              "room_type": "double",
-              "traveler_ids": [
-                "noa",
-                "dana"
-              ]
-            },
-            {
-              "room_type": "double",
-              "traveler_ids": [
-                "itai",
-                "ran"
-              ]
-            },
-            {
               "room_type": "single",
               "traveler_ids": [
+                "noa"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "dana",
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
                 "yael"
               ]
             }
@@ -188,6 +188,6 @@
   ],
   "_run": {
     "model": "gemini-3.5-flash-lite",
-    "at": "2026-12-28T14:29:26+02:00"
+    "at": "2026-12-28T15:06:45+02:00"
   }
 }
