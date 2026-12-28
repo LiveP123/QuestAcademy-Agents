@@ -1,0 +1,89 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה ומבקש השוואה של כל היעדים המותרים",
+    "round": 1,
+    "to": "destination_logistics"
+  },
+  {
+    "step": 2,
+    "agent": "destination_logistics",
+    "action": "propose",
+    "summary": "חבילה לכל יעד: ETH: חבילה לאילת המותאמת לכל הנוסעים. כוללת טיסות, לינה במלון ים סוף (המתאים למגבלת המדרגות של דנה) וללא דרישות דרכון או מסמכים מיוחדים.; ATH: חבילה לאתונה. שימו לב כי הדרכון של יעל פג ב-20 במאי 2027, ולפי כללי שנגן דרוש תוקף של 3 חודשים אחרי היציאה (כלומר עד 21 ביוני 2027), ולכן יעל אינה עומדת בדרישת הדרכון ליעד זה.; LON: חבילה ללונדון. דורשת הנפקת אישור כניסה אלקטרוני (ETA) לכל נוסע בעלות של 75 ש\"ח למטייל. מבחינת דרכון, נדרש תוקף עד סוף השהות, ולכן יעל עומדת בדרישה זו.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש תמחור לכל היעדים בהשוואה",
+    "round": 1,
+    "to": "budget"
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "ETH: בסיס 12400, מינימום אפשרי 6240; ATH: בסיס 13285, מינימום אפשרי 11205 (לא אפשרי: אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-25); LON: בסיס 26625, מינימום אפשרי 21305",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 5,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מעביר את המחירים לבחירת יעד",
+    "round": 1,
+    "to": "destination_logistics"
+  },
+  {
+    "step": 6,
+    "agent": "destination_logistics",
+    "action": "propose",
+    "summary": "נבחרה אילת (ETH) כיעד היחיד העומד במלואו בכללי החוק, תוקף הדרכונים והתקציב, תוך שמירה על מגבלות המדרגות של דנה והשארת מרווח תקציבי לפעילויות.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש מסלול ליעד ולתחבורה שנבחרו",
+    "round": 1,
+    "to": "itinerary"
+  },
+  {
+    "step": 8,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "הוכנה תוכנית טיול מלאה ומותאמת לאילת עבור כל חברי הקבוצה למשך 5 ימים, תוך שמירה מלאה על תקציב הקבוצה, מגבלות המדרגות של דנה, דרישות התזונה של איתי, והזמנים המותרים לפעילויות.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 9,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "בתקציב: 21225 ש\"ח",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 10,
+    "agent": "critic",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל המגבלות והדרישות, אין חריגות תקציב או בעיות נתונים.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "התוכנית מוכנה",
+    "round": 1
+  }
+]

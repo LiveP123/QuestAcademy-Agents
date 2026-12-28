@@ -7,13 +7,13 @@
 `scenario_id`, `plan` (יעד, `transport`, `lodging`, `days`, `documents`), ו-`options` (לא חובה): `[{ "traveler_id", "activity_id" }]` לבדיקת תוספות. כל אפשרות נבדקת לבדה.
 
 ## פלט (מובנה)
-`action` (`approve` או `veto`), `total`, `by_category`, `travelers` (עלות, תקרה, יתרה), `options` (`fits`), `violations`.
+`action` (`approve` או `veto`), `total`, `by_category`, `travelers` (עלות, תקרה, יתרה), `options` (`fits`), `violations`, `activity_costs` (עלות כל פעילות בתוכנית, לפי מטייל ולקבוצה), `amount_to_cut` (כמה צריך להוריד, לקבוצה ולכל מטייל שחרג).
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 `compute` מתוך `validate.py`, על `transport.json`, `hotels.json`, `activities.json`, `rules.json`.
 
 ## מה אסור לו (גבולות - Guardrails)
-לא בוחר ולא מחליף פריטים, לא מעריך. מזהה לא מוכר עוצר את הריצה ולא נספר כאפס.
+לא בוחר ולא מחליף פריטים, לא קובע על מה לוותר, לא מעריך. מזהה לא מוכר עוצר את הריצה ולא נספר כאפס.
 
 ## האם הוא רשאי לפסול (וטו)?
 כן: חריגה מהתקציב הקבוצתי או מתקרה אישית.

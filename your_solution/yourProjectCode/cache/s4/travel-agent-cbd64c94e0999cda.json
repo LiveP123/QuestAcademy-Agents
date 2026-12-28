@@ -1,0 +1,134 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "route",
+  "round": 2,
+  "scenario": {
+   "scenario_id": "s4",
+   "title": "תרחיש 4: דרישות ההנהלה",
+   "story": "ההנהלה אישרה טיול רק אם הוא בחו\"ל, ובתקציב של 17,000 שקל לכל הקבוצה. כולם חייבים להגיע.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 17000,
+   "abroad_only": true,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 4500,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "relaxes": [
+   "everyone_travels"
+  ],
+  "traveler_ids": [
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "budget": {
+   "action": "approve",
+   "violations": []
+  },
+  "critic": {
+   "action": "veto",
+   "issues": [
+    {
+     "source": "tool",
+     "problem": "passport: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-11 לפחות (יציאה ב-2027-03-11)"
+    },
+    {
+     "source": "tool",
+     "problem": "steps: דנה לא יכולה/יכול לעלות 12 מדרגות ב-H-ATH-3 (מקסימום 10)"
+    },
+    {
+     "source": "tool",
+     "problem": "activity: A-ATH-02 (מוזיאון האקרופוליס) סגורה ביום שני (2027-03-08)"
+    },
+    {
+     "problem": "הסבר הטרייד-אוף לגבי חיי הילה מכיל מידע שגוי שאינו קיים בנתונים (allowed_slots).",
+     "quote": "בשל לוח הזמנים והפעילויות שנבחרו לא התאפשר לשלב חיי לילה במסגרתallowed_slots.",
+     "proof": "itai.wishes",
+     "source": "model"
+    }
+   ]
+  }
+ },
+ "response": {
+  "messages": [
+   {
+    "to": "destination-logistics",
+    "request": "יש לטפל בבעיות הבאות: passport: הדרכון של יעל תקף עד 2027-05-20, ובאתונה צריך תוקף עד 2027-06-11 לפחות (יציאה ב-2027-03-11), וכן steps: דנה לא יכולה/יכול לעלות 12 מדרגות ב-H-ATH-3 (מקסימום 10)."
+   },
+   {
+    "to": "itinerary",
+    "request": "יש לטפל בבעיות הבאות: activity: A-ATH-02 (מוזיאון האקרופוליס) סגורה ביום שני (2027-03-08). כמו כן, בנוגע לטרייד-אוף: \"בשל לוח הזמנים והפעילויות שנבחרו לא התאפשר לשלב חיי לילה במסגרתallowed_slots.\", הבעיה היא שהסבר הטרייד-אוף לגבי חיי הילה מכיל מידע שגוי שאינו קיים בנתונים (allowed_slots), בהתאם ל-itai.wishes."
+   }
+  ],
+  "summary": "התקבל וטו מהקריטיק בנושא דרכון, מדרגות, פעילות סגורה והסבר טרייד-אוף שגוי. הבעיות הועברו למומחים המתאימים לטיפול."
+ }
+}

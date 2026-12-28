@@ -4,7 +4,7 @@
 משבץ פעילויות לכל יום ולכל מטייל. רץ על `GEMINI_MODEL`.
 
 ## קלט
-התרחיש, `choice` (היעד, התחבורה והלינה), לוח ימים, חלונות זמן, היתרה מסוכן התקציב, ובסבב תיקון גם התשובה הקודמת והבקשות.
+התרחיש, `choice` (היעד, התחבורה והלינה), לוח ימים, חלונות זמן, היתרה מסוכן התקציב, ובסבב תיקון גם עלות כל פעילות והסכום שצריך להוריד,  גם התשובה הקודמת והבקשות.
 
 ## פלט (מובנה)
 `days` (תאריך, פעילויות, שעות, משתתפים), `tradeoffs` (הרשימה המלאה לכל התוכנית) ו-`summary`.
@@ -32,6 +32,7 @@ Wishes are not hard constraints. Try to satisfy them. You never need to declare 
 
 "tradeoffs" is the complete final list for the whole plan. Start from draft_tradeoffs, correct anything that is inaccurate, and add an entry for EVERY case where a traveler's wish is not met or a lodging or activity goes against it (for example "quiet": false for someone who asked for quiet; one entry may list all dates of the same activity). Also explain when a traveler is left out of an activity others do for a reason. Every claim in "decision" and "reason" must be true according to the data and budget figures; do not give a reason you cannot prove. When unsure, state less.
 
+On a revision, "budget_feedback" prices your previous activities against the current transport and lodging. If amount_to_cut is above zero you MUST remove at least that much: "group" from the sum of group_cost, and each amount under "travelers" from that traveler's own activities. Removing one traveler from an activity saves price_pp for that traveler and for the group. You decide what to give up. Do not add paid activities while something still has to be cut. Before answering, add up what you removed and check it covers every amount. An empty afternoon is acceptable; record any wish this affects in tradeoffs.
 On a revision, keep what was not criticised and fix all requests. Use only ids from the input.
 
 Return only JSON:

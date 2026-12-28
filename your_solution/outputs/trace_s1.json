@@ -1,0 +1,89 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה ומבקש השוואה של כל היעדים המותרים",
+    "round": 1,
+    "to": "destination_logistics"
+  },
+  {
+    "step": 2,
+    "agent": "destination_logistics",
+    "action": "propose",
+    "summary": "חבילה לכל יעד: ETH: חבילה מלאה לאילת הכוללת טיסות הלוך ושוב, לינה במלון ים סוף (מתאים למגבלת המדרגות של דנה ומספק שקט לנועה) ודרישות כניסה (אין דרישות מיוחדות ליעד פנימי).; ATH: חבילה לאתונה. שימוש במלון מטרופוליס המתאים למגבלת המדרגות של דנה. דורש בדיקת תוקף דרכון ליעל.; LON: חבילה ללונדון הכוללת טיסות, לינה במלון קינגס קרוס (עונה על מגבלת המדרגות של דנה) ודרישת הנפקת אישור כניסה אלקטרוני (ETA) לכלל הנוסעים.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש תמחור לכל היעדים בהשוואה",
+    "round": 1,
+    "to": "budget"
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "ETH: בסיס 12400, מינימום אפשרי 6240; ATH: בסיס 13285, מינימום אפשרי 11205 (לא אפשרי: אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11); LON: בסיס 26625, מינימום אפשרי 21305",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 5,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מעביר את המחירים לבחירת יעד",
+    "round": 1,
+    "to": "destination_logistics"
+  },
+  {
+    "step": 6,
+    "agent": "destination_logistics",
+    "action": "propose",
+    "summary": "היעד הנבחר הוא אילת (ETH) בעלות בסיסית של 12,400 ILS, העומדת במסגרת התקציב הקבוצתי של 38,000 ILS ומותאמת למגבלת המדרגות של דנה ולתוקף הדרכון של יעל.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "מבקש מסלול ליעד ולתחבורה שנבחרו",
+    "round": 1,
+    "to": "itinerary"
+  },
+  {
+    "step": 8,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "התוכנית נבנתה במלואה עבור אילת תוך הקפדה מלאה על מסגרת התקציב הקבוצתי והאישי, עמידה במגבלות המדרגות של דנה, התאמה לתזונה הצמחונית של איתי, ושילוב פעילויות מהנות בכל ימי הטיול.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 9,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "בתקציב: 21255 ש\"ח",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 10,
+    "agent": "critic",
+    "action": "approve",
+    "summary": "התוכנית נבדקה ונמצאה תקינה לחלוטין. כל האילוצים והפשרות תועדו כהלכה ואין בעיות עובדתיות או חריגות.",
+    "round": 1,
+    "to": "travel_agent"
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "התוכנית מוכנה",
+    "round": 1
+  }
+]

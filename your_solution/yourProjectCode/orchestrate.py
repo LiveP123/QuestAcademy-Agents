@@ -73,17 +73,29 @@ def team_loop(run, choice, draft, relax=(), alt=None):
     for round_no in range(1, MAX_ROUNDS + 1):
         if requests.get("destination-logistics"):
             out, _ = agents.destination_logistics(run.sid, dict(
-                context, mode="revise", previous=choice, requests=requests["destination-logistics"]), cache=run.cache)
-            choice = as_choice(out, choice["destination"], ids)
-            draft = out.get("tradeoffs", draft)
+                context, mode="revise", fixed_destination=choice["destination"], previous=choice,
+                requests=requests["destination-logistics"]), cache=run.cache)
+            revised = as_choice(out, choice["destination"], ids)
             run.log("destination_logistics", "revise", out.get("summary", "עדכן תחבורה ולינה"),
                     round_no, to="travel_agent", **extra)
+            if revised["destination"] == choice["destination"]:
+                choice, draft = revised, out.get("tradeoffs", draft)
+            else:  # the destination was settled before the loop; a revision may not move it
+                run.log("travel_agent", "revise",
+                        f"לא מקבל את מעבר היעד ל-{revised['destination']}: היעד נשאר {choice['destination']}",
+                        round_no, to="destination_logistics", **extra)
 
         # budget room for activities, from the budget agent
         base = budget.run({"scenario_id": run.sid, "relax": list(relax),
                            "plan": dict(choice, days=[]), "options": []})
+        feedback = None
+        if previous:  # the previous activities priced against the current transport and lodging
+            priced = budget.run({"scenario_id": run.sid, "relax": list(relax),
+                                 "plan": dict(choice, days=previous["days"])})
+            feedback = {k: priced.get(k) for k in ("total", "group_budget", "violations",
+                                                   "amount_to_cut", "activity_costs")}
         out, _ = agents.itinerary(run.sid, choice, dict(
-            context, draft_tradeoffs=draft, budget_before_activities=base,
+            context, draft_tradeoffs=draft, budget_before_activities=base, budget_feedback=feedback,
             previous=previous, requests=requests.get("itinerary", [])), cache=run.cache)
         previous = {"days": objects(out.get("days")), "tradeoffs": objects(out.get("tradeoffs"))}
         run.log("itinerary", "revise" if round_no > 1 else "propose", out.get("summary", "הציע מסלול"),
@@ -92,8 +104,12 @@ def team_loop(run, choice, draft, relax=(), alt=None):
         plan = dict(choice, days=previous["days"], tradeoffs=previous["tradeoffs"])
         report = budget.run({"scenario_id": run.sid, "relax": list(relax), "plan": plan, "options": "auto"})
         plan["budget"] = {"total": report.get("total"), "by_category": report.get("by_category", {})}
-        run.log("budget", report["action"],
-                "; ".join(report["violations"]) or f"בתקציב: {report['total']} ש\"ח", round_no,
+        summary = "; ".join(report["violations"]) or f"בתקציב: {report['total']} ש\"ח"
+        cut = report.get("amount_to_cut") or {}
+        if cut.get("group") or cut.get("travelers"):
+            summary += f". להוריד לפחות: לקבוצה {cut['group']}" + "".join(
+                f", ל-{i} {v}" for i, v in cut["travelers"].items()) + ". צורף פירוט עלות לכל פעילות"
+        run.log("budget", report["action"], summary, round_no,
                 to="travel_agent", **extra)
 
         review, _ = agents.critic(run.sid, plan, report, relax, extra=context, cache=run.cache)

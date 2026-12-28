@@ -56,7 +56,25 @@ def run(payload):
                         "fits": (cap is None or new_cost <= cap)
                         and total + act["price_pp"] <= scn["group_budget_ils"]})
 
+    # What each activity costs and how much is over. Which to give up is not the budget agent's call.
+    activity_costs = []
+    for day in plan.get("days", []):
+        for item in day.get("items", []):
+            act = w.acts.get(item.get("activity_id"))
+            if not act:
+                continue
+            who = [i for i in item.get("traveler_ids", []) if i in per_person]
+            activity_costs.append({"date": day.get("date"), "start": item.get("start"), "activity_id": act["id"],
+                                   "price_pp": act["price_pp"], "per_traveler": {i: act["price_pp"] for i in who},
+                                   "group_cost": act["price_pp"] * len(who)})
+    cut = {"group": 0, "travelers": {}}
+    if check:
+        cut["group"] = max(0, total - scn["group_budget_ils"])
+        cut["travelers"] = {t["traveler_id"]: t["cost"] - t["cap"] for t in travelers
+                            if t["cap"] is not None and t["cost"] > t["cap"]}
+
     return {"agent": "budget", "action": "veto" if violations else "approve",
+            "activity_costs": activity_costs, "amount_to_cut": cut,
             "total": total, "group_budget": scn["group_budget_ils"],
             "group_remaining": scn["group_budget_ils"] - total,
             "by_category": plan["_computed"]["by_category"],

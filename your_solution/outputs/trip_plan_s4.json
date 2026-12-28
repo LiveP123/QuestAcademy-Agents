@@ -1,0 +1,382 @@
+{
+  "scenario_id": "s4",
+  "status": "infeasible",
+  "violated_constraints": [
+    "אילת: ההנהלה דורשת יעד בחו\"ל",
+    "אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11",
+    "לונדון: העלות המינימלית (תחבורה, לינה, מסמכים ותחבורה מקומית, בלי פעילויות) היא 21305 ש\"ח, מעל התקציב 17000"
+  ],
+  "question_for_human": "התקציב המוגבל של 17,000 ש\"ח ודרישת ההנהלה שכולם ישתתפו חוסמים את הטיול. מה תבחרי מבין החלופות הבאות? אלטרנטיבה 1 (נסיעה לאתונה בלעדית ליעל, עלות 13,700 ש\"ח) או אלטרנטיבה 2 (נסיעה ללונדון בלעדית לנועה, עלות 16,660 ש\"ח).",
+  "alternatives": [
+    {
+      "relaxes": [
+        "everyone_travels"
+      ],
+      "destination": "ATH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-ATH-F1",
+          "date": "2027-03-07",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "transport_id": "T-ATH-R1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-ATH-2",
+          "check_in": "2027-03-07",
+          "check_out": "2027-03-11",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        }
+      ],
+      "documents": [],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "13:30",
+              "end": "15:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "16:00",
+              "end": "17:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "13:00",
+              "end": "15:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "15:30",
+              "end": "17:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "13:00",
+              "end": "15:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "15:30",
+              "end": "17:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "13:00",
+              "end": "15:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "15:30",
+              "end": "17:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "items": []
+        }
+      ],
+      "tradeoffs": [
+        {
+          "traveler_id": "yael",
+          "issue": "כולם חייבים להגיע",
+          "decision": "החרגת מטייל",
+          "reason": "דרכון פג תוקף ב-20 במאי 2027 ואינו עומד בכללי הכניסה לשנגן (דורש 3 חודשים לאחר היציאה). יעל הוסרה מהנסיעה במסגרת חלופת ההתרעה."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "שקט",
+          "decision": "השתתפות בפעילויות עם רעש מסוים",
+          "reason": "נועה ביקשה שקט, אך חלק מהפעילויות (כמו טברנה פלאקה) אינן שקטות במלואן ונבחרו כדי לספק חוויה קולינרית לקבוצה."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "חיי לילה",
+          "decision": "אי-השתתפות בפעילויות חיי לילה מאוחרות",
+          "reason": "איתי ביקש חיי לילה, אך לא שולבו פעילויות חיי לילה בלוח הזמנים עקב התאמה לתקציב ולמגבלות השעות."
+        },
+        {
+          "traveler_id": "dana",
+          "issue": "מגבלת מדרגות",
+          "decision": "אי-השתתפות בסיור הרגלי בפלאקה ובמונסטיראקי (A-ATH-03)",
+          "reason": "הסיור דורש 14 מדרגות, העולה על מגבלת המדרגות של דנה (מקסימום 10 מדרגות). דנה לא השתתפה בפעילות זו."
+        }
+      ],
+      "budget": {
+        "total": 13700,
+        "by_category": {
+          "transport": 5200,
+          "lodging": 4480,
+          "activities": 3520,
+          "documents": 0,
+          "local_transport": 500
+        }
+      }
+    },
+    {
+      "relaxes": [
+        "everyone_travels"
+      ],
+      "destination": "LON",
+      "traveler_ids": [
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-LON-F2",
+          "date": "2027-03-07",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "transport_id": "T-LON-R2",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-LON-3",
+          "check_in": "2027-03-07",
+          "check_out": "2027-03-11",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "dana",
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "doc_id": "DOC-UK-ETA",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": []
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-LON-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-LON-04",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": []
+        },
+        {
+          "date": "2027-03-11",
+          "items": [
+            {
+              "activity_id": "A-LON-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "tradeoffs": [
+        {
+          "traveler_id": "dana",
+          "issue": "מגבלת מדרגות",
+          "decision": "נבחר מלון H-LON-3",
+          "reason": "למלון יש 6 מדרגות, מה שמתאים למגבלה של דנה (עד 10 מדרגות)."
+        },
+        {
+          "traveler_id": "noa",
+          "issue": "לא יוצאת לטיול",
+          "decision": "נועה לא נכללת בטיול",
+          "reason": "ההנהלה אישרה את הטיול רק עבור דנה, איתי, רן ויעל."
+        },
+        {
+          "traveler_id": "itai",
+          "issue": "חיי לילה",
+          "decision": "לא שובצו פעילויות חיי לילה",
+          "reason": "בשל חריגה מתקציב הקבוצה שדרשה קיצוץ של 700 ש\"ח, הוסרו פעילויות בתשלום כגון מסעדות ומופעים."
+        },
+        {
+          "traveler_id": "dana",
+          "issue": "חריגה מתקציב קבוצתי",
+          "decision": "בוטלו פעילויות בתשלום (שייט ומסעדה הודית)",
+          "reason": "נדרש קיצוץ קבוצתי של 700 ש\"ח כדי לעמוד בתקציב ההנהלה של 17,000 ש\"ח."
+        }
+      ],
+      "budget": {
+        "total": 16660,
+        "by_category": {
+          "transport": 10800,
+          "lodging": 4160,
+          "activities": 0,
+          "documents": 300,
+          "local_transport": 1400
+        }
+      }
+    }
+  ]
+}

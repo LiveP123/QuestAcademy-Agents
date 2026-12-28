@@ -1,4 +1,6 @@
 {
+  "mode": "route",
+  "round": 1,
   "scenario": {
     "scenario_id": "s2",
     "title": "תרחיש 2: סוף שבוע עמוס",
@@ -76,56 +78,20 @@
       }
     ]
   },
-  "round": 1,
-  "messages": [
-    {
-      "from": "budget",
-      "action": "approve",
-      "total": 17125,
-      "violations": [],
-      "options": [
-        {
-          "traveler_id": "ran",
-          "activity_id": "A-ETH-07",
-          "price": 90,
-          "traveler_total": 3155,
-          "group_total": 17215,
-          "fits": true
-        },
-        {
-          "traveler_id": "ran",
-          "activity_id": "A-ETH-10",
-          "price": 110,
-          "traveler_total": 3175,
-          "group_total": 17235,
-          "fits": true
-        }
-      ]
-    },
-    {
-      "from": "critic",
-      "action": "veto",
-      "issues": [
-        {
-          "problem": "נועה ביקשה טיול עם \"שקט\", אך היא משובצת לפעילות טיול ג'יפים בהרי אילת (A-ETH-02) המסומנת כלא שקטה, והוויתור הזה אינו מתועד בסעיף tradeoffs.",
-          "quote": "\"activity_id\": \"A-ETH-02\", \"start\": \"08:00\", \"end\": \"13:00\", \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]",
-          "proof": "scenario.travelers[noa].wishes: [\"שקט\", \"טבע\"]; activities[A-ETH-02].quiet: false",
-          "source": "model"
-        },
-        {
-          "problem": "נועה ביקשה \"שקט\", אך היא משובצת ארבע פעמים (ב-2027-03-11, 2027-03-12, 2027-03-14 ו-2027-03-15) למסעדה צמחונית \"הפרדס\" (A-ETH-06) המסומנת כלא שקטה, והוויתור הזה אינו מתועד בסעיף tradeoffs (למרות שגם שאר המסעדות ביעד אינן שקטות).",
-          "quote": "\"activity_id\": \"A-ETH-06\", \"start\": \"12:30\", \"end\": \"14:00\", \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]",
-          "proof": "scenario.travelers[noa].wishes: [\"שקט\", \"טבע\"]; activities[A-ETH-06].quiet: false; activities[A-ETH-05].quiet: false; activities[A-ETH-09].quiet: false",
-          "source": "model"
-        },
-        {
-          "problem": "הטענה ב-tradeoffs מטעה: נכתב שרן אינו משתתף בבילוי הלילי כדי לשמור על תקציבו האישי (3,200 ש\"ח), אולם לפי דוח התקציב לרן נותרו 135 ש\"ח (עלות 3,065 ש\"ח מול תקרה של 3,200 ש\"ח) ולקבוצה נותרו 375 ש\"ח (עלות 17,125 ש\"ח מול תקציב 17,500 ש\"ח). לפי אפשרויות הדוח, רן יכול להשתתף בכל אחת משתי פעילויות חיי הלילה בנפרד (A-ETH-07 או A-ETH-10) ועדיין לעמוד בתקציבו האישי ובתקציב הקבוצתי.",
-          "quote": "\"decision\": \"רן אינו משתתף בבילוי הלילי כדי לשמור על מסגרת תקציבו האישי\", \"reason\": \"הוצאותיו הכוללות של רן (טיסות, מלון ופעילויות) מסתכמות ב-3,065 ש\\\"ח, מתחת לתקרה האישית\"",
-          "proof": "budget_report.travelers[ran]: cost=3065, cap=3200, remaining=135; budget_report.group_remaining: 375; budget_report.options: A-ETH-07 (price=90, traveler_total=3155, group_total=17215, fits=true), A-ETH-10 (price=110, traveler_total=3175, group_total=17235, fits=true)",
-          "source": "model"
-        }
-      ],
-      "summary": "התוכנית נדחית (veto): נמצאו פעילויות שאינן שקטות שבהן נועה משתתפת בניגוד לרצונה ב\"שקט\" בלי שיתועדו כוויתור ב-tradeoffs (A-ETH-02 ו-A-ETH-06), וכן נימוק מטעה ב-tradeoffs שלפיו רן הוחרג לחלוטין מחיי הלילה כדי לעמוד בתקציבו האישי, אף שלפי דוח התקציב הוא יכול להשתתף באחת מהפעילויות (A-ETH-07 או A-ETH-10) בלי לחרוג מהתקציב האישי או הקבוצתי. בתחום הנגישות והמסמכים לא נמצאו חריגות שלא טופלו."
-    }
-  ]
+  "relaxes": [],
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "budget": {
+    "action": "approve",
+    "violations": []
+  },
+  "critic": {
+    "action": "approve",
+    "issues": []
+  }
 }

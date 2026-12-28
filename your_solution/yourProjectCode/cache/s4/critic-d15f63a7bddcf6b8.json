@@ -1,0 +1,932 @@
+{
+ "agent": "critic",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "scenario": {
+   "scenario_id": "s4",
+   "title": "תרחיש 4: דרישות ההנהלה",
+   "story": "ההנהלה אישרה טיול רק אם הוא בחו\"ל, ובתקציב של 17,000 שקל לכל הקבוצה. כולם חייבים להגיע.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 17000,
+   "abroad_only": true,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 4500,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "calendar": [
+   {
+    "date": "2027-03-07",
+    "day": "sun",
+    "day_he": "ראשון"
+   },
+   {
+    "date": "2027-03-08",
+    "day": "mon",
+    "day_he": "שני"
+   },
+   {
+    "date": "2027-03-09",
+    "day": "tue",
+    "day_he": "שלישי"
+   },
+   {
+    "date": "2027-03-10",
+    "day": "wed",
+    "day_he": "רביעי"
+   },
+   {
+    "date": "2027-03-11",
+    "day": "thu",
+    "day_he": "חמישי"
+   }
+  ],
+  "plan": {
+   "destination": "ATH",
+   "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran"
+   ],
+   "transport": [
+    {
+     "transport_id": "T-ATH-F1",
+     "date": "2027-03-07",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran"
+     ]
+    },
+    {
+     "transport_id": "T-ATH-R1",
+     "date": "2027-03-11",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran"
+     ]
+    }
+   ],
+   "lodging": [
+    {
+     "hotel_id": "H-ATH-2",
+     "check_in": "2027-03-07",
+     "check_out": "2027-03-11",
+     "rooms": [
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "noa",
+        "dana"
+       ]
+      },
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "itai",
+        "ran"
+       ]
+      }
+     ]
+    }
+   ],
+   "documents": [],
+   "days": [
+    {
+     "date": "2027-03-07",
+     "items": [
+      {
+       "activity_id": "A-ATH-04",
+       "start": "13:30",
+       "end": "15:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "activity_id": "A-ATH-06",
+       "start": "16:00",
+       "end": "17:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "items": [
+      {
+       "activity_id": "A-ATH-04",
+       "start": "13:00",
+       "end": "15:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "activity_id": "A-ATH-06",
+       "start": "15:30",
+       "end": "17:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-09",
+     "items": [
+      {
+       "activity_id": "A-ATH-04",
+       "start": "13:00",
+       "end": "15:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "activity_id": "A-ATH-06",
+       "start": "15:30",
+       "end": "17:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-10",
+     "items": [
+      {
+       "activity_id": "A-ATH-04",
+       "start": "13:00",
+       "end": "15:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "activity_id": "A-ATH-06",
+       "start": "15:30",
+       "end": "17:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-11",
+     "items": []
+    }
+   ],
+   "tradeoffs": [
+    {
+     "traveler_id": "yael",
+     "issue": "כולם חייבים להגיע",
+     "decision": "החרגת מטייל",
+     "reason": "דרכון פג תוקף ב-20 במאי 2027 ואינו עומד בכללי הכניסה לשנגן (דורש 3 חודשים לאחר היציאה). יעל הוסרה מהנסיעה במסגרת חלופת ההתרעה."
+    },
+    {
+     "traveler_id": "noa",
+     "issue": "שקט",
+     "decision": "השתתפות בפעילויות עם רעש מסוים",
+     "reason": "נועה ביקשה שקט, אך חלק מהפעילויות (כמו טברנה פלאקה) אינן שקטות במלואן ונבחרו כדי לספק חוויה קולינרית לקבוצה."
+    },
+    {
+     "traveler_id": "itai",
+     "issue": "חיי לילה",
+     "decision": "אי-השתתפות בפעילויות חיי לילה מאוחרות",
+     "reason": "איתי ביקש חיי לילה, אך לא שולבו פעילויות חיי לילה בלוח הזמנים עקב התאמה לתקציב ולמגבלות השעות."
+    },
+    {
+     "traveler_id": "dana",
+     "issue": "מגבלת מדרגות",
+     "decision": "אי-השתתפות בסיור הרגלי בפלאקה ובמונסטיראקי (A-ATH-03)",
+     "reason": "הסיור דורש 14 מדרגות, העולה על מגבלת המדרגות של דנה (מקסימום 10 מדרגות). דנה לא השתתפה בפעילות זו."
+    }
+   ],
+   "budget": {
+    "total": 13700,
+    "by_category": {
+     "transport": 5200,
+     "lodging": 4480,
+     "activities": 3520,
+     "documents": 0,
+     "local_transport": 500
+    }
+   }
+  },
+  "tool_result": {
+   "failures": [],
+   "warnings": [
+    "wish: איתי ביקש חיי לילה ואין לו פעילות כזאת. אם זה מכוון, כתבו את זה ב-tradeoffs",
+    "wish: נועה ביקשה שקט, ו-H-ATH-2 לא שקט. אם זה מכוון, כתבו את זה ב-tradeoffs"
+   ]
+  },
+  "budget_report": {
+   "agent": "budget",
+   "action": "approve",
+   "activity_costs": [
+    {
+     "date": "2027-03-07",
+     "start": "13:30",
+     "activity_id": "A-ATH-04",
+     "price_pp": 60,
+     "per_traveler": {
+      "noa": 60,
+      "dana": 60,
+      "itai": 60,
+      "ran": 60
+     },
+     "group_cost": 240
+    },
+    {
+     "date": "2027-03-07",
+     "start": "16:00",
+     "activity_id": "A-ATH-06",
+     "price_pp": 160,
+     "per_traveler": {
+      "noa": 160,
+      "dana": 160,
+      "itai": 160,
+      "ran": 160
+     },
+     "group_cost": 640
+    },
+    {
+     "date": "2027-03-08",
+     "start": "13:00",
+     "activity_id": "A-ATH-04",
+     "price_pp": 60,
+     "per_traveler": {
+      "noa": 60,
+      "dana": 60,
+      "itai": 60,
+      "ran": 60
+     },
+     "group_cost": 240
+    },
+    {
+     "date": "2027-03-08",
+     "start": "15:30",
+     "activity_id": "A-ATH-06",
+     "price_pp": 160,
+     "per_traveler": {
+      "noa": 160,
+      "dana": 160,
+      "itai": 160,
+      "ran": 160
+     },
+     "group_cost": 640
+    },
+    {
+     "date": "2027-03-09",
+     "start": "13:00",
+     "activity_id": "A-ATH-04",
+     "price_pp": 60,
+     "per_traveler": {
+      "noa": 60,
+      "dana": 60,
+      "itai": 60,
+      "ran": 60
+     },
+     "group_cost": 240
+    },
+    {
+     "date": "2027-03-09",
+     "start": "15:30",
+     "activity_id": "A-ATH-06",
+     "price_pp": 160,
+     "per_traveler": {
+      "noa": 160,
+      "dana": 160,
+      "itai": 160,
+      "ran": 160
+     },
+     "group_cost": 640
+    },
+    {
+     "date": "2027-03-10",
+     "start": "13:00",
+     "activity_id": "A-ATH-04",
+     "price_pp": 60,
+     "per_traveler": {
+      "noa": 60,
+      "dana": 60,
+      "itai": 60,
+      "ran": 60
+     },
+     "group_cost": 240
+    },
+    {
+     "date": "2027-03-10",
+     "start": "15:30",
+     "activity_id": "A-ATH-06",
+     "price_pp": 160,
+     "per_traveler": {
+      "noa": 160,
+      "dana": 160,
+      "itai": 160,
+      "ran": 160
+     },
+     "group_cost": 640
+    }
+   ],
+   "amount_to_cut": {
+    "group": 0,
+    "travelers": {}
+   },
+   "total": 13700,
+   "group_budget": 17000,
+   "group_remaining": 3300,
+   "by_category": {
+    "transport": 5200,
+    "lodging": 4480,
+    "activities": 3520,
+    "documents": 0,
+    "local_transport": 500
+   },
+   "travelers": [
+    {
+     "traveler_id": "noa",
+     "cost": 3425,
+     "cap": null,
+     "remaining": null
+    },
+    {
+     "traveler_id": "dana",
+     "cost": 3425,
+     "cap": null,
+     "remaining": null
+    },
+    {
+     "traveler_id": "itai",
+     "cost": 3425,
+     "cap": null,
+     "remaining": null
+    },
+    {
+     "traveler_id": "ran",
+     "cost": 3425,
+     "cap": 4500,
+     "remaining": 1075
+    }
+   ],
+   "options": [
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-01",
+     "price": 150,
+     "traveler_total": 3575,
+     "group_total": 13850,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-02",
+     "price": 85,
+     "traveler_total": 3510,
+     "group_total": 13785,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-03",
+     "price": 0,
+     "traveler_total": 3425,
+     "group_total": 13700,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-04",
+     "price": 60,
+     "traveler_total": 3485,
+     "group_total": 13760,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-05",
+     "price": 170,
+     "traveler_total": 3595,
+     "group_total": 13870,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-06",
+     "price": 160,
+     "traveler_total": 3585,
+     "group_total": 13860,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-07",
+     "price": 110,
+     "traveler_total": 3535,
+     "group_total": 13810,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-08",
+     "price": 100,
+     "traveler_total": 3525,
+     "group_total": 13800,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-09",
+     "price": 140,
+     "traveler_total": 3565,
+     "group_total": 13840,
+     "fits": true
+    },
+    {
+     "traveler_id": "ran",
+     "activity_id": "A-ATH-10",
+     "price": 200,
+     "traveler_total": 3625,
+     "group_total": 13900,
+     "fits": true
+    }
+   ],
+   "violations": []
+  },
+  "rules": {
+   "world_version": "1.0",
+   "currency": "ILS",
+   "note": "עולם הנסיעות הוא פיקטיבי ומפושט. כל מה שמופיע בקבצים בתיקייה data הוא האמת היחידה. אם משהו לא מופיע כאן, הוא לא קיים.",
+   "time_format": "כל השעות בשעון המקומי של היעד, בפורמט HH:MM",
+   "days": {
+    "sun": "ראשון",
+    "mon": "שני",
+    "tue": "שלישי",
+    "wed": "רביעי",
+    "thu": "חמישי",
+    "fri": "שישי",
+    "sat": "שבת"
+   },
+   "room_types": {
+    "single": 1,
+    "double": 2
+   },
+   "shabbat": "בישראל אין טיסות ואוטובוסים בשבת. מקומות עם days בלי sat סגורים בשבת. בשישי רבים נסגרים מוקדם (hours_override).",
+   "costs": {
+    "lodging": "מחיר החדר ללילה כפול מספר הלילות (חדר, לא לאדם)",
+    "activities": "price_pp לכל משתתף",
+    "meals": "ארוחות נספרות רק אם הן מופיעות כפעילות (category food). ארוחות בוקר כלולות במחיר המלון",
+    "rooms": "חלוקת מחיר החדר בין השוהים בו לצורך התקציב האישי"
+   },
+   "timing": {
+    "flight_checkin_buffer_min": 180,
+    "bus_buffer_min": 30,
+    "note": "אחרי הנחיתה או ההגעה צריך זמן העברה למלון (transfer_min). לפני היציאה צריך להגיע לשדה או לתחנה בזמן (buffer), פלוס זמן העברה."
+   },
+   "destinations": {
+    "ETH": {
+     "name": "אילת",
+     "country": "IL",
+     "abroad": false,
+     "transfer_min": 30,
+     "local_transport_pp_per_day": 0,
+     "passport": null,
+     "documents": []
+    },
+    "ATH": {
+     "name": "אתונה",
+     "country": "GR",
+     "abroad": true,
+     "transfer_min": 60,
+     "local_transport_pp_per_day": 25,
+     "passport": {
+      "type": "schengen",
+      "min_validity_months_after_departure": 3,
+      "note": "יוון שייכת ל\"אזור שנגן\": קבוצת מדינות באירופה עם כללי כניסה משותפים. בהן הדרכון חייב להיות תקף לפחות 3 חודשים אחרי תאריך היציאה"
+     },
+     "documents": []
+    },
+    "LON": {
+     "name": "לונדון",
+     "country": "GB",
+     "abroad": true,
+     "transfer_min": 75,
+     "local_transport_pp_per_day": 70,
+     "passport": {
+      "type": "valid_through_stay",
+      "note": "בבריטניה הדרכון חייב להיות תקף עד סוף השהות"
+     },
+     "documents": [
+      "DOC-UK-ETA"
+     ]
+    }
+   },
+   "documents": {
+    "DOC-UK-ETA": {
+     "name": "אישור כניסה אלקטרוני לבריטניה (ETA)",
+     "fee_pp_ils": 75,
+     "per_traveler": true,
+     "note": "נדרש לכל מטייל ישראלי שנכנס לבריטניה. מוגש מראש, לכל מטייל בנפרד"
+    }
+   },
+   "step_rule": "steps = מספר המדרגות שצריך לעלות כדי להגיע למקום (בכניסה ובדרך לחדר או לאולם). למטייל עם max_steps אסור מקום עם steps גדול ממנו."
+  },
+  "hotels": [
+   {
+    "id": "H-ATH-1",
+    "city": "ATH",
+    "name": "מלון בוטיק בפלאקה",
+    "stars": 3,
+    "steps": 28,
+    "elevator": false,
+    "quiet": false,
+    "room_price_per_night": {
+     "single": 350,
+     "double": 480
+    },
+    "notes": "בניין היסטורי, בלי מעלית"
+   },
+   {
+    "id": "H-ATH-2",
+    "city": "ATH",
+    "name": "מלון \"מטרופוליס\" עם מעלית",
+    "stars": 4,
+    "steps": 3,
+    "elevator": true,
+    "quiet": false,
+    "room_price_per_night": {
+     "single": 420,
+     "double": 560
+    },
+    "notes": "במרכז, כניסה במפלס הרחוב"
+   },
+   {
+    "id": "H-ATH-3",
+    "city": "ATH",
+    "name": "הוסטל מונסטיראקי",
+    "stars": 2,
+    "steps": 12,
+    "elevator": false,
+    "quiet": false,
+    "room_price_per_night": {
+     "single": 200,
+     "double": 300
+    },
+    "notes": "ליד הברים, רועש"
+   }
+  ],
+  "activities": [
+   {
+    "id": "A-ATH-01",
+    "city": "ATH",
+    "name": "האקרופוליס",
+    "category": "culture",
+    "price_pp": 150,
+    "duration_min": 180,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "08:30",
+    "close": "17:00",
+    "hours_override": {},
+    "steps": 220,
+    "quiet": false,
+    "vegetarian_ok": null,
+    "notes": "טיפוס על מדרגות אבן"
+   },
+   {
+    "id": "A-ATH-02",
+    "city": "ATH",
+    "name": "מוזיאון האקרופוליס",
+    "category": "culture",
+    "price_pp": 85,
+    "duration_min": 120,
+    "days": [
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat",
+     "sun"
+    ],
+    "open": "09:00",
+    "close": "17:00",
+    "hours_override": {},
+    "steps": 0,
+    "quiet": true,
+    "vegetarian_ok": null,
+    "notes": "סגור בימי שני"
+   },
+   {
+    "id": "A-ATH-03",
+    "city": "ATH",
+    "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+    "category": "culture",
+    "price_pp": 0,
+    "duration_min": 150,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "10:00",
+    "close": "18:00",
+    "hours_override": {},
+    "steps": 14,
+    "quiet": false,
+    "vegetarian_ok": null,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-04",
+    "city": "ATH",
+    "name": "הר ליקבטוס (רכבל)",
+    "category": "nature",
+    "price_pp": 60,
+    "duration_min": 120,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "09:00",
+    "close": "22:00",
+    "hours_override": {},
+    "steps": 8,
+    "quiet": true,
+    "vegetarian_ok": null,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-05",
+    "city": "ATH",
+    "name": "מקדש פוסידון בסאוניון",
+    "category": "nature",
+    "price_pp": 170,
+    "duration_min": 300,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "09:00",
+    "close": "18:00",
+    "hours_override": {},
+    "steps": 34,
+    "quiet": false,
+    "vegetarian_ok": null,
+    "notes": "סיור ממוקד, טיפוס לראש הגבעה"
+   },
+   {
+    "id": "A-ATH-06",
+    "city": "ATH",
+    "name": "טברנה \"פלאקה\"",
+    "category": "food",
+    "price_pp": 160,
+    "duration_min": 90,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "12:00",
+    "close": "23:00",
+    "hours_override": {},
+    "steps": 5,
+    "quiet": false,
+    "vegetarian_ok": true,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-07",
+    "city": "ATH",
+    "name": "גריל \"סוולקי\"",
+    "category": "food",
+    "price_pp": 110,
+    "duration_min": 60,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "11:00",
+    "close": "23:00",
+    "hours_override": {},
+    "steps": 0,
+    "quiet": false,
+    "vegetarian_ok": false,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-08",
+    "city": "ATH",
+    "name": "ברים בגזי",
+    "category": "nightlife",
+    "price_pp": 100,
+    "duration_min": 180,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "20:30",
+    "close": "23:30",
+    "hours_override": {},
+    "steps": 0,
+    "quiet": false,
+    "vegetarian_ok": null,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-09",
+    "city": "ATH",
+    "name": "חמאם היסטורי וספא",
+    "category": "relax",
+    "price_pp": 140,
+    "duration_min": 120,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "10:00",
+    "close": "19:00",
+    "hours_override": {},
+    "steps": 9,
+    "quiet": true,
+    "vegetarian_ok": null,
+    "notes": ""
+   },
+   {
+    "id": "A-ATH-10",
+    "city": "ATH",
+    "name": "ארוחת גג עם נוף לאקרופוליס",
+    "category": "food",
+    "price_pp": 200,
+    "duration_min": 90,
+    "days": [
+     "sun",
+     "mon",
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat"
+    ],
+    "open": "18:00",
+    "close": "23:00",
+    "hours_override": {},
+    "steps": 0,
+    "quiet": false,
+    "vegetarian_ok": true,
+    "notes": "יש מעלית"
+   }
+  ],
+  "relaxes": [
+   "everyone_travels"
+  ],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran"
+  ]
+ },
+ "response": {
+  "action": "approve",
+  "issues": [],
+  "summary": "התוכנית נבדקה ונמצאה תקינה. כל הויתורים והפשרות מתועדים היטב ואין חריגות מהתקציב או מהכללים."
+ }
+}
