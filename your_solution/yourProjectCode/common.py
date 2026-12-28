@@ -1,5 +1,5 @@
 """Shared helpers: data loading, the validator's checks, and the Gemini call with retries."""
-import copy, importlib.util, json, os, pathlib, sys, time
+import copy, hashlib, importlib.util, json, os, pathlib, sys, time
 
 sys.dont_write_bytecode = True  # do not leave __pycache__ next to validate.py
 
@@ -34,9 +34,18 @@ def world():
     return validate.World(str(DATA / "data"))
 
 
-def hard_checks(sid, plan):
+def hard_checks(sid, plan, relax=()):
     """All hard-constraint checks of validate.py, run on a copy of the plan."""
-    fails, warns = validate.check_trip_plan(world(), scenario(sid), copy.deepcopy(plan))
+    scn, w = scenario(sid), world()
+    p = copy.deepcopy(plan)
+    p["_relax"] = list(relax)
+    fails = []
+    try:
+        validate.compute(w, scn, p, fails)
+        warns = validate.soft_checks(w, scn, p)
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        fails.append(f"schema: מבנה התוכנית לא תקין ({type(e).__name__}: {e})")
+        warns = []
     return {"failures": fails, "warnings": warns}
 
 
@@ -55,17 +64,30 @@ def agent_prompt(agent):
     return text.split(PROMPT_HEADER, 1)[1].strip()
 
 
-def call_model(agent, payload):
-    """Send the agent's prompt plus payload to GEMINI_MODEL and return (json, model name)."""
+def call_model(agent, payload, cache_dir=None):
+    """Send the agent's prompt plus payload to GEMINI_MODEL and return (json, model name).
+
+    With cache_dir, a real answer is saved under a hash of the exact request and reused.
+    """
+    load_env()
+    model = os.environ.get("GEMINI_MODEL")
+    contents = agent_prompt(agent) + "\n\n## קלט\n" + json.dumps(payload, ensure_ascii=False, indent=1)
+    cache = None
+    if cache_dir:
+        digest = hashlib.sha256(f"{model}\n{contents}".encode("utf-8")).hexdigest()[:16]
+        cache = pathlib.Path(cache_dir) / f"{agent}-{digest}.json"
+        if cache.exists():
+            saved = load_json(cache)
+            return saved["response"], saved["model"]
+
+    import httpx2  # the HTTP library google-genai uses
     from google import genai
     from google.genai import errors
 
-    load_env()
-    key, model = os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_MODEL")
+    key = os.environ.get("GEMINI_API_KEY")
     if not key or not model:
         sys.exit("set GEMINI_API_KEY and GEMINI_MODEL in .env first")
     client = genai.Client(api_key=key)
-    contents = agent_prompt(agent) + "\n\n## קלט\n" + json.dumps(payload, ensure_ascii=False, indent=1)
     waits = [30, 60, 120, 240]
     for attempt in range(len(waits) + 1):
         try:
@@ -73,10 +95,11 @@ def call_model(agent, payload):
                 model=model, contents=contents,
                 config={"response_mime_type": "application/json", "temperature": 0},
             )
-            return json.loads(resp.text), model
+            out = json.loads(resp.text)
+            break
         except errors.APIError as e:
             daily = e.code == 429 and "perday" in str(e).lower().replace("_", "").replace(" ", "")
-            if e.code not in (429, 503):
+            if e.code not in (429, 500, 503, 504):
                 raise
             if daily or attempt == len(waits):
                 if e.code == 429:
@@ -84,3 +107,18 @@ def call_model(agent, payload):
                 raise
             print(f"{agent}: error {e.code}, attempt {attempt + 1}/5; retrying in {waits[attempt]}s", flush=True)
             time.sleep(waits[attempt])
+        except httpx2.TransportError as e:  # dropped connection or timeout
+            if attempt == len(waits):
+                raise
+            print(f"{agent}: network error ({type(e).__name__}), attempt {attempt + 1}/5; "
+                  f"retrying in {waits[attempt]}s", flush=True)
+            time.sleep(waits[attempt])
+        except json.JSONDecodeError:
+            if attempt == len(waits):
+                raise
+            print(f"{agent}: answer is not valid JSON, attempt {attempt + 1}/5", flush=True)
+    if cache:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"agent": agent, "model": model, "payload": payload, "response": out},
+                                    ensure_ascii=False, indent=1), encoding="utf-8")
+    return out, model
