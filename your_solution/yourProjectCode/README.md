@@ -1,6 +1,3 @@
-כאן שמים את כל תיקיית הפרויקט שכתבתם: הקוד, הסוכנים וההגדרות. בלי `.env` אמיתי, `node_modules` ו-`venv`.
-חובה: קובץ `README.md` בתיקייה הזאת עם פסקה "איך מריצים" (3 עד 5 שורות), וקובץ `.env.example` עם שמות המפתחות הנדרשים בלי הערכים, למשל:
+# הפרויקט (שלב 1)
 
-```
-OPENAI_API_KEY=
-```
+נכתב ב-Python עם Gemini API. להרצה: מעתיקים `.env.example` ל-`.env`, ממלאים את `GEMINI_API_KEY` ו-`GEMINI_MODEL`, ואז מריצים מתיקיית השורש: `python3 your_solution/yourProjectCode/run_stage1.py s2`. הקובץ `.env` לא מועלה לגיט.
