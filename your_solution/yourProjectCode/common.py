@@ -89,10 +89,11 @@ def call_model(agent, payload, cache_dir=None):
         sys.exit("set GEMINI_API_KEY and GEMINI_MODEL in .env first")
     client = genai.Client(api_key=key)
     waits = [30, 60, 120, 240]
+    note = ""  # added after an answer that was not valid JSON
     for attempt in range(len(waits) + 1):
         try:
             resp = client.models.generate_content(
-                model=model, contents=contents,
+                model=model, contents=contents + note,
                 config={"response_mime_type": "application/json", "temperature": 0},
             )
             out = json.loads(resp.text)
@@ -113,7 +114,10 @@ def call_model(agent, payload, cache_dir=None):
             print(f"{agent}: network error ({type(e).__name__}), attempt {attempt + 1}/5; "
                   f"retrying in {waits[attempt]}s", flush=True)
             time.sleep(waits[attempt])
-        except json.JSONDecodeError:
+        except json.JSONDecodeError as e:
+            # temperature is 0, so the same request would return the same broken answer
+            note = (f"\n\nYour previous answer was not valid JSON ({e}). Return valid JSON only. "
+                    "Inside strings write ש״ח (not with a double quote) and escape every other double quote.")
             if attempt == len(waits):
                 raise
             print(f"{agent}: answer is not valid JSON, attempt {attempt + 1}/5", flush=True)

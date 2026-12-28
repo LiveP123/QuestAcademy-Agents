@@ -1,0 +1,133 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "route",
+  "round": 1,
+  "scenario": {
+   "scenario_id": "s2",
+   "title": "תרחיש 2: סוף שבוע עמוס",
+   "story": "הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-15",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 17500,
+   "abroad_only": false,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 3200,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "relaxes": [],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "budget": {
+   "action": "approve",
+   "violations": []
+  },
+  "critic": {
+   "action": "veto",
+   "issues": [
+    {
+     "source": "tool",
+     "problem": "activity: A-ETH-01 פתוחה 08:30-17:00 ביום חמישי, והתוכנית 19:00-22:00"
+    },
+    {
+     "source": "tool",
+     "problem": "dietary: איתי צמחוני ו-A-ETH-05 (מסעדת דגים \"הנמל\") לא מתאימה"
+    },
+    {
+     "source": "tool",
+     "problem": "activity: A-ETH-01 דורשת לפחות 180 דקות"
+    },
+    {
+     "problem": "הנימוק שגוי משום שעלות הבסיס (ללא פעילויות) מורכבת מתחבורה ולינה בלבד ואינה תואמת את הנתונים",
+     "quote": "אילת היא היעד היחיד שבו התקציב והדרישות עומדים בכללים, עם סך בסיס של 12400 ש\"ח.",
+     "proof": "budget_report.by_category.transport (2800) + lodging (9600) = 12400",
+     "source": "model"
+    }
+   ]
+  }
+ },
+ "response": {
+  "messages": [
+   {
+    "to": "destination-logistics",
+    "request": "נמצאה בעיה בתחום הלוגיסטיקה או היעד: \"הנימוק שגוי משום שעלות הבסיס (ללא פעילויות) מורכבת מתחבורה ולינה בלבד ואינה תואמת את הנתונים\" (ציטוט: \"אילת היא היעד היחיד שבו התקציב והדרישות עומדים בכללים, עם סך בסיס של 12400 ש\"ח.\")."
+   },
+   {
+    "to": "itinerary",
+    "request": "נמצאו בעיות בתוכנית הטיול או בפעילויות שעליך לתקן או לרשום כפשרות (tradeoffs): 1. \"activity: A-ETH-01 פתוחה 08:30-17:00 ביום חמישי, והתוכנית 19:00-22:00\". 2. \"dietary: איתי צמחוני ו-A-ETH-05 (מסעדת דגים \"הנמל\") לא מתאימה\". 3. \"activity: A-ETH-01 דורשת לפחות 180 דקות\"."
+   }
+  ],
+  "summary": "הועברו הבעיות והווטואים של המבקר למומחי היעד-לוגיסטיקה ומסלול הטיול לטיפול בהתאם להנחיות."
+ }
+}

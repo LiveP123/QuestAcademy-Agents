@@ -4,3 +4,9 @@
 נכתב ב-Python עם Gemini API. מתקינים `py -m pip install google-genai`, מעתיקים `.env.example` ל-`.env` וממלאים `GEMINI_API_KEY` ו-`GEMINI_MODEL`.
 מתיקיית השורש: שלב 1: `py your_solution/yourProjectCode/run_stage1.py s2`. שלב 3, סוכן בודד: `py your_solution/yourProjectCode/run_agent.py critic` (קורא `test_input.json` וכותב `test_output.json`).
 ב-Linux/Mac מחליפים את `py` ב-`python3`. הקובץ `.env` לא מועלה לגיט. סוכן התקציב (`budget.py`) רץ בלי מודל ובלי מפתח.
+
+## על אילו מודלים הורץ
+- **שלב 1:** `gemini-helium`.
+- **שלב 3:** קובצי `test_output.json` הנוכחיים הורצו על `gemini-helium`, עם גרסה קודמת של הפרומפטים. הם עוד לא הורצו מחדש.
+- **שלב 4:** `gemini-3.5-flash-lite`. נכון לעכשיו אף תרחיש לא הושלם.
+- **למה עברנו מודל:** ב-`gemini-helium` המכסה היא 20 קריאות ביום, והיא נגמרה באמצע s2. ב-`gemini-3.5-flash-lite` יש 500 קריאות ביום.

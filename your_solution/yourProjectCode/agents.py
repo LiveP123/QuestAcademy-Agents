@@ -23,6 +23,34 @@ def destination_logistics(sid, extra=None, cache=None):
     return call_model("destination-logistics", payload, cache)
 
 
+def allowed_slots(sid, city, windows):
+    """For every date, the activities that can fit at all: open that day, inside the travel windows."""
+    scn, rules = scenario(sid), data("rules")
+    dates = calendar(sid)
+    out = {}
+    for n, d in enumerate(dates):
+        slots = []
+        for a in data("activities"):
+            if a["city"] != city or d["day"] not in a["days"]:
+                continue
+            opens, closes = (validate.tmin(x) for x in validate.hours_for(a, d["day"]))
+            if n == 0:
+                opens = max(opens, validate.tmin(windows.get("first_day_earliest_start", "00:00")))
+            if n == len(dates) - 1:
+                closes = min(closes, validate.tmin(windows.get("last_day_latest_end", "23:59")))
+            if closes - opens < a["duration_min"]:
+                continue
+            clock = lambda m: f"{m // 60:02d}:{m % 60:02d}"
+            slots.append({
+                "activity_id": a["id"], "earliest_start": clock(opens),
+                "latest_start": clock(closes - a["duration_min"]), "duration_min": a["duration_min"],
+                "not_for": [t["id"] for t in scn["travelers"]
+                            if (t["max_steps"] is not None and a["steps"] > t["max_steps"])
+                            or (t["dietary"] == "vegetarian" and a["category"] == "food" and not a["vegetarian_ok"])]})
+        out[d["date"]] = slots
+    return out
+
+
 def itinerary(sid, choice, extra=None, cache=None):
     city = choice["destination"]
     transport = [t for t in data("transport") if t["city"] == city]
@@ -41,6 +69,7 @@ def itinerary(sid, choice, extra=None, cache=None):
     if departures:
         windows["last_day_latest_end"] = clock(min(departures))
     payload = {"scenario": scenario(sid), "calendar": calendar(sid), "windows": windows, "rules": rules,
+               "allowed_slots": allowed_slots(sid, city, windows),
                "choice": choice, "transport": transport,
                "activities": [a for a in data("activities") if a["city"] == city]}
     payload.update(extra or {})
@@ -58,7 +87,9 @@ def critic(sid, plan, budget_report, relax=(), extra=None, cache=None):
     out, model = call_model("critic", payload, cache)
     # The veto on tool failures is enforced here, not left to the model.
     issues = [{"source": "tool", "problem": f} for f in tool["failures"]]
-    issues += [dict(i, source="model") for i in out.get("issues", [])]
+    for i in out.get("issues") or []:
+        i = dict(i) if isinstance(i, dict) else {"problem": str(i)}
+        issues.append(dict(i, problem=str(i.get("problem") or i), source="model"))
     action = "veto" if issues or out.get("action") == "veto" else "approve"
     return {"agent": "critic", "action": action, "tool_result": tool, "issues": issues,
             "summary": out.get("summary")}, model

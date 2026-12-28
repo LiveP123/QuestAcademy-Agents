@@ -18,8 +18,9 @@ def run(payload):
     scn, w = scenario(sid), world()
     plan = copy.deepcopy(payload["plan"])
     plan["_relax"] = relax
-    violations = [f"מזהה שלא קיים בנתונים: {i}" for i in unknown_ids(w, plan)]
+    violations = []
     try:
+        violations += [f"מזהה שלא קיים בנתונים: {i}" for i in unknown_ids(w, plan)]
         total, per_person = validate.compute(w, scn, plan, [])
         if total is None:
             raise ValueError("יעד לא מוכר")

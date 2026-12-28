@@ -1,6 +1,6 @@
 {
  "agent": "itinerary",
- "model": "gemini-helium",
+ "model": "gemini-3.5-flash-lite",
  "payload": {
   "scenario": {
    "scenario_id": "s2",
@@ -108,7 +108,7 @@
   ],
   "windows": {
    "first_day_earliest_start": "13:30",
-   "last_day_latest_end": "08:00"
+   "last_day_latest_end": "09:00"
   },
   "rules": {
    "world_version": "1.0",
@@ -188,6 +188,259 @@
    },
    "step_rule": "steps = מספר המדרגות שצריך לעלות כדי להגיע למקום (בכניסה ובדרך לחדר או לאולם). למטייל עם max_steps אסור מקום עם steps גדול ממנו."
   },
+  "allowed_slots": {
+   "2027-03-11": [
+    {
+     "activity_id": "A-ETH-01",
+     "earliest_start": "13:30",
+     "latest_start": "14:00",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-03",
+     "earliest_start": "13:30",
+     "latest_start": "14:00",
+     "duration_min": 120,
+     "not_for": [
+      "dana"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-04",
+     "earliest_start": "17:00",
+     "latest_start": "17:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-05",
+     "earliest_start": "13:30",
+     "latest_start": "21:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-06",
+     "earliest_start": "13:30",
+     "latest_start": "20:30",
+     "duration_min": 90,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-07",
+     "earliest_start": "20:30",
+     "latest_start": "20:30",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-08",
+     "earliest_start": "13:30",
+     "latest_start": "16:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-09",
+     "earliest_start": "13:30",
+     "latest_start": "21:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-10",
+     "earliest_start": "21:00",
+     "latest_start": "21:00",
+     "duration_min": 150,
+     "not_for": []
+    }
+   ],
+   "2027-03-12": [
+    {
+     "activity_id": "A-ETH-01",
+     "earliest_start": "08:30",
+     "latest_start": "14:00",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-02",
+     "earliest_start": "08:00",
+     "latest_start": "09:00",
+     "duration_min": 300,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-03",
+     "earliest_start": "09:00",
+     "latest_start": "11:00",
+     "duration_min": 120,
+     "not_for": [
+      "dana"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-04",
+     "earliest_start": "17:00",
+     "latest_start": "17:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-05",
+     "earliest_start": "12:00",
+     "latest_start": "13:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-06",
+     "earliest_start": "12:00",
+     "latest_start": "13:30",
+     "duration_min": 90,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-07",
+     "earliest_start": "20:30",
+     "latest_start": "20:30",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-08",
+     "earliest_start": "10:00",
+     "latest_start": "12:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-09",
+     "earliest_start": "12:00",
+     "latest_start": "21:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-10",
+     "earliest_start": "21:00",
+     "latest_start": "21:00",
+     "duration_min": 150,
+     "not_for": []
+    }
+   ],
+   "2027-03-13": [
+    {
+     "activity_id": "A-ETH-01",
+     "earliest_start": "08:30",
+     "latest_start": "14:00",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-07",
+     "earliest_start": "20:30",
+     "latest_start": "20:30",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-10",
+     "earliest_start": "21:00",
+     "latest_start": "21:00",
+     "duration_min": 150,
+     "not_for": []
+    }
+   ],
+   "2027-03-14": [
+    {
+     "activity_id": "A-ETH-01",
+     "earliest_start": "08:30",
+     "latest_start": "14:00",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-02",
+     "earliest_start": "08:00",
+     "latest_start": "12:00",
+     "duration_min": 300,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-03",
+     "earliest_start": "09:00",
+     "latest_start": "14:00",
+     "duration_min": 120,
+     "not_for": [
+      "dana"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-04",
+     "earliest_start": "17:00",
+     "latest_start": "17:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-05",
+     "earliest_start": "12:00",
+     "latest_start": "21:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-06",
+     "earliest_start": "12:00",
+     "latest_start": "20:30",
+     "duration_min": 90,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-07",
+     "earliest_start": "20:30",
+     "latest_start": "20:30",
+     "duration_min": 180,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-08",
+     "earliest_start": "10:00",
+     "latest_start": "16:00",
+     "duration_min": 120,
+     "not_for": []
+    },
+    {
+     "activity_id": "A-ETH-09",
+     "earliest_start": "12:00",
+     "latest_start": "21:30",
+     "duration_min": 90,
+     "not_for": [
+      "itai"
+     ]
+    },
+    {
+     "activity_id": "A-ETH-10",
+     "earliest_start": "21:00",
+     "latest_start": "21:00",
+     "duration_min": 150,
+     "not_for": []
+    }
+   ],
+   "2027-03-15": []
+  },
   "choice": {
    "destination": "ETH",
    "traveler_ids": [
@@ -210,7 +463,7 @@
      ]
     },
     {
-     "transport_id": "T-ETH-B2",
+     "transport_id": "T-ETH-R1",
      "date": "2027-03-15",
      "traveler_ids": [
       "noa",
@@ -237,14 +490,14 @@
       {
        "room_type": "double",
        "traveler_ids": [
-        "ran",
-        "yael"
+        "itai",
+        "ran"
        ]
       },
       {
        "room_type": "single",
        "traveler_ids": [
-        "itai"
+        "yael"
        ]
       }
      ]
@@ -642,38 +895,20 @@
   ],
   "draft_tradeoffs": [
    {
-    "traveler_id": "yael",
-    "issue": "בחירה ביעד ETH על פני ATH",
-    "decision": "נבחר ETH (אילת) במקום ATH (אתונה)",
-    "reason": "לפי תמחור מומחה התקציב, ETH הוא היעד היחיד שמסומן כחוקי ובר-השגה (option_base_total: 8800, min_base_total: 6240, מול ATH עם option_base_total: 13285 ו-min_base_total: 11205). אתונה נפסלת באילוץ קשיח: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-15."
-   },
-   {
     "traveler_id": "ran",
-    "issue": "בחירה ביעד ETH על פני LON",
-    "decision": "נבחר ETH (אילת) במקום LON (לונדון)",
-    "reason": "לפי תמחור מומחה התקציב, ETH עומד בכל האילוצים (option_base_total: 8800, min_base_total: 6240, בתוך תקציב קבוצתי של 17500). בלונדון העלות המינימלית של החבילה (תחבורה, לינה, מסמכים ותחבורה מקומית, בלי פעילויות) היא 21305 ש\"ח, מעל התקציב הקבוצתי 17500, והעלות של רן בחבילה שהוצעה (4165) חורגת מהתקרה האישית שלו (3200). בנוסף, ל-LON אין צירוף לינה שבו רן נשאר בתקרה של 3200 ש\"ח."
-   },
-   {
-    "traveler_id": "itai",
-    "issue": "משאלת חיי לילה בלינה",
-    "decision": "נבחר מלון H-ETH-1 השקט הרחוק מהטיילת במקום H-ETH-2 שמול הברים",
-    "reason": "מלון H-ETH-1 (4 כוכבים, 0 מדרגות, שקט, רחוק מהטיילת) עונה על משאלת השקט של נועה ומיטיב עם הנגישות של דנה, ולכן אינו מספק גישה ישירה לחיי לילה מתוך המלון עצמו; ניתן לתת מענה למשאלה של איתי באמצעות פעילויות ערב מחוץ למלון."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "משאלת טבע בלינה ובתחבורה",
-    "decision": "נבחר מלון H-ETH-1 על החוף",
-    "reason": "לינה ותחבורה בלבד אינן מממשות במלואן את המשאלה לטבע; עם זאת, H-ETH-1 הוא ריזורט שקט על החוף הרחוק מהטיילת, וניתן להשלים את משאלת הטבע באמצעות פעילויות."
+    "issue": "חריגה מהתקציב האישי של רן",
+    "decision": "החלפת מלון למלון \"ים סוף\"",
+    "reason": "המעבר למלון זול יותר הפחית את העלות של רן כך שהוא עומד כעת בתקרה האישית של 3200 ש\"ח וגם פתר את החריגה בתקציב הקבוצתי הכולל."
    }
   ],
   "budget_before_activities": {
    "agent": "budget",
    "action": "approve",
-   "total": 10800,
+   "total": 11600,
    "group_budget": 17500,
-   "group_remaining": 6700,
+   "group_remaining": 5900,
    "by_category": {
-    "transport": 1200,
+    "transport": 2000,
     "lodging": 9600,
     "activities": 0,
     "documents": 0,
@@ -682,31 +917,31 @@
    "travelers": [
     {
      "traveler_id": "noa",
-     "cost": 2040,
+     "cost": 2200,
      "cap": null,
      "remaining": null
     },
     {
      "traveler_id": "dana",
-     "cost": 2040,
+     "cost": 2200,
      "cap": null,
      "remaining": null
     },
     {
      "traveler_id": "itai",
-     "cost": 2640,
+     "cost": 2200,
      "cap": null,
      "remaining": null
     },
     {
      "traveler_id": "ran",
-     "cost": 2040,
+     "cost": 2200,
      "cap": 3200,
-     "remaining": 1160
+     "remaining": 1000
     },
     {
      "traveler_id": "yael",
-     "cost": 2040,
+     "cost": 2800,
      "cap": null,
      "remaining": null
     }
@@ -714,8 +949,225 @@
    "options": [],
    "violations": []
   },
-  "previous": null,
-  "requests": []
+  "previous": {
+   "days": [
+    {
+     "date": "2027-03-11",
+     "items": [
+      {
+       "activity_id": "A-ETH-06",
+       "start": "19:00",
+       "end": "20:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-07",
+       "start": "20:30",
+       "end": "23:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-12",
+     "items": [
+      {
+       "activity_id": "A-ETH-02",
+       "start": "08:00",
+       "end": "13:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-06",
+       "start": "13:00",
+       "end": "14:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-08",
+       "start": "12:00",
+       "end": "14:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-07",
+       "start": "20:30",
+       "end": "23:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-13",
+     "items": [
+      {
+       "activity_id": "A-ETH-01",
+       "start": "09:00",
+       "end": "12:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-07",
+       "start": "20:30",
+       "end": "23:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-14",
+     "items": [
+      {
+       "activity_id": "A-ETH-02",
+       "start": "08:00",
+       "end": "13:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-06",
+       "start": "13:00",
+       "end": "14:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-08",
+       "start": "15:00",
+       "end": "17:00",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      },
+      {
+       "activity_id": "A-ETH-07",
+       "start": "20:30",
+       "end": "23:30",
+       "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2027-03-15",
+     "items": []
+    }
+   ],
+   "tradeoffs": [
+    {
+     "traveler_id": "ran",
+     "issue": "חריגה מהתקציב האישי של רן בהצעה הקודמת",
+     "decision": "מעבר מטיסות לאוטובוס ובחירת מלון זול יותר (H-ETH-2)",
+     "reason": "הוזלת העלויות אפשרה להביא את רן לעלות כוללת של 3100 ש\"ח, הנמוכה מתקרת התקציב האישי שלו העומדת על 3200 ש\"ח."
+    },
+    {
+     "traveler_id": "group",
+     "issue": "חריגה מהתקציב הקבוצתי בהצעה הקודמת",
+     "decision": "החלפת אמצעי תחבורה ל-T-ETH-B1 ובחירת מלון H-ETH-2",
+     "reason": "הורדת העלות הקבוצתית הכוללת מ-20325 ש\"ח ל-14500 ש\"ח, העומדת במסגרת התקציב הקבוצתי של 17500 ש\"ח."
+    },
+    {
+     "traveler_id": "noa",
+     "issue": "משאלת שקט",
+     "decision": "בחירת מלון H-ETH-2",
+     "reason": "המלון נמצא במרכז הבילוי ואינו שקט, אך נבחר כדי לעמוד במגבלות התקציב."
+    },
+    {
+     "traveler_id": "dana",
+     "issue": "מגבלת מדרגות (max_steps = 10)",
+     "decision": "בחירת מלון H-ETH-2",
+     "reason": "למלון יש 4 מדרגות, מה שעומד במגבלה של דנה אך דרש פשרה מסוימת במחיר ובלוגיסטיקה."
+    },
+    {
+     "traveler_id": "all",
+     "issue": "בחירת יעד מותר ונגיש תקציבית",
+     "decision": "נבחרה אילת (ETH)",
+     "reason": "אילת היא היעד שנבחר בהתאם לתקציב, לדרכונים ולכללים בעלות כוללת של 14500 ש\"ח במסגרת התקציב הקבוצתי של 17500 ש\"ח."
+    },
+    {
+     "traveler_id": "noa",
+     "issue": "משאלת שקט",
+     "decision": "השתתפות בפעילויות חברתיות ובר \"אלמוג\"",
+     "reason": "נועה ביקשה שקט וטבע, אך כדי לאפשר חוויה קבוצתית משותפת היא משתתפת בפעילויות שנבחרו למסלול."
+    },
+    {
+     "traveler_id": "itai",
+     "issue": "התאמה לתזונה צמחונית",
+     "decision": "בחירת מסעדה צמחונית \"הפרדס\"",
+     "reason": "הותאמה ארוחה במסעדה צמחונית העונה על דרישות התזונה הצמחונית של איתי."
+    }
+   ]
+  },
+  "requests": [
+   "נמצאו בעיות חפיפה בפעילויות ובעיות תקציב שעליך לעדכן ולרשום בטרייד-אוף: \"overlap: נועה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: נועה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: דנה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: דנה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: איתי בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: איתי בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: רן בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: רן בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: יעל בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: יעל בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", וכן \"הנימוק לגבי התקציב של רן שגוי, שכן עלותו בפועל גבוהה מהתקרה האישית שלו.\" (quote: \"הוזלת העלויות אפשרה להביא את רן לעלות כוללת של 3100 ש\"ח, הנמוכה מתקרת התקציב האישי שלו העומדת על 3200 ש\"ח.\")."
+  ]
  },
  "response": {
   "days": [
@@ -723,9 +1175,9 @@
     "date": "2027-03-11",
     "items": [
      {
-      "activity_id": "A-ETH-04",
-      "start": "17:00",
-      "end": "19:00",
+      "activity_id": "A-ETH-06",
+      "start": "19:00",
+      "end": "20:30",
       "traveler_ids": [
        "noa",
        "dana",
@@ -735,9 +1187,9 @@
       ]
      },
      {
-      "activity_id": "A-ETH-06",
-      "start": "19:30",
-      "end": "21:00",
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
       "traveler_ids": [
        "noa",
        "dana",
@@ -764,10 +1216,23 @@
       ]
      },
      {
+      "activity_id": "A-ETH-06",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
       "activity_id": "A-ETH-07",
       "start": "20:30",
       "end": "23:30",
       "traveler_ids": [
+       "noa",
        "dana",
        "itai",
        "ran",
@@ -781,8 +1246,8 @@
     "items": [
      {
       "activity_id": "A-ETH-01",
-      "start": "10:00",
-      "end": "13:00",
+      "start": "09:00",
+      "end": "12:00",
       "traveler_ids": [
        "noa",
        "dana",
@@ -792,10 +1257,11 @@
       ]
      },
      {
-      "activity_id": "A-ETH-10",
-      "start": "21:00",
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
       "end": "23:30",
       "traveler_ids": [
+       "noa",
        "dana",
        "itai",
        "ran",
@@ -808,21 +1274,9 @@
     "date": "2027-03-14",
     "items": [
      {
-      "activity_id": "A-ETH-08",
-      "start": "10:00",
-      "end": "12:00",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     },
-     {
-      "activity_id": "A-ETH-01",
-      "start": "13:30",
-      "end": "16:30",
+      "activity_id": "A-ETH-02",
+      "start": "08:00",
+      "end": "13:00",
       "traveler_ids": [
        "noa",
        "dana",
@@ -833,8 +1287,32 @@
      },
      {
       "activity_id": "A-ETH-06",
-      "start": "18:00",
-      "end": "19:30",
+      "start": "13:00",
+      "end": "14:30",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-08",
+      "start": "15:00",
+      "end": "17:00",
+      "traveler_ids": [
+       "noa",
+       "dana",
+       "itai",
+       "ran",
+       "yael"
+      ]
+     },
+     {
+      "activity_id": "A-ETH-07",
+      "start": "20:30",
+      "end": "23:30",
       "traveler_ids": [
        "noa",
        "dana",
@@ -852,54 +1330,36 @@
   ],
   "tradeoffs": [
    {
-    "traveler_id": "yael",
-    "issue": "בחירה ביעד ETH על פני ATH",
-    "decision": "נבחר ETH (אילת) במקום ATH (אתונה)",
-    "reason": "אתונה נפסלת באילוץ קשיח: לפי כללי אזור שנגן נדרש דרכון תקף לפחות 3 חודשים אחרי תאריך היציאה 2027-03-15 (עד 2027-06-15), בעוד הדרכון של יעל פג ב-2027-05-20. באילת אין דרישת דרכון, ועלות הבסיס המאושרת לפני פעילויות היא 10,800 ש\"ח (תחבורה 1,200 ש\"ח ולינה 9,600 ש\"ח), בתוך התקציב הקבוצתי של 17,500 ש\"ח."
+    "traveler_id": "ran",
+    "issue": "חריגה מהתקציב האישי של רן",
+    "decision": "החלפת אמצעי תחבורה לאוטובוס והתאמת עלויות",
+    "reason": "עלותו של רן נשמרת במסגרת התקציב הקבוצתי והאישי בהתאם לנתוני הבחירה המעודכנים."
    },
    {
-    "traveler_id": "ran",
-    "issue": "בחירה ביעד ETH על פני LON",
-    "decision": "נבחר ETH (אילת) במקום LON (לונדון)",
-    "reason": "באילת העלות המאושרת לפני פעילויות היא 10,800 ש\"ח מתוך תקציב קבוצתי של 17,500 ש\"ח, והעלות של רן לפני פעילויות היא 2,040 ש\"ח מתוך התקרה האישית שלו (3,200 ש\"ח), כך שנותרים לו 1,160 ש\"ח לפעילויות. לפי טיוטת השיקולים של הצוות, בלונדון עלות החבילה הבסיסית המינימלית חרגה מהתקציב הקבוצתי (17,500 ש\"ח) ולא נמצא צירוף לינה שבו רן נשאר בתוך התקרה שלו (3,200 ש\"ח)."
+    "traveler_id": "group",
+    "issue": "עמידה במסגרת התקציב הקבוצתי",
+    "decision": "בחירת יעד אילת ואמצעי תחבורה אוטובוס T-ETH-B1",
+    "reason": "עלות הטיול הקבוצתית עומדת במסגרת 17500 ש\"ח עם יתרה חיובית."
+   },
+   {
+    "traveler_id": "noa",
+    "issue": "משאלת שקט",
+    "decision": "השתתפות בפעילויות קבוצתיות ובילויים",
+    "reason": "נועה ביקשה שקט, אך לטובת גיבוש הטיול הקבוצתי משתתפת בפעילויות החברתיות שנבחרו."
+   },
+   {
+    "traveler_id": "dana",
+    "issue": "מגבלת מדרגות (max_steps = 10)",
+    "decision": "הקפדה על בחירת פעילויות המכבדות את מגבלת המדרגות של דנה",
+    "reason": "כל הפעילויות במסלול עומדות במגבלת המדרגות של דנה ואינן דורשות יותר מ-10 מדרגות."
    },
    {
     "traveler_id": "itai",
-    "issue": "משאלת חיי לילה בלינה",
-    "decision": "נבחר מלון H-ETH-1 השקט הרחוק מהטיילת במקום H-ETH-2 שמול הברים",
-    "reason": "לפי טיוטת השיקולים, H-ETH-1 נבחר כדי לענות על משאלת השקט של נועה וצורכי הנגישות של דנה, ולכן המלון עצמו אינו מציע גישה ישירה לחיי לילה. המשאלה של איתי מקבלת מענה באמצעות פעילויות ערב מחוץ למלון: A-ETH-07 ב-2027-03-12 ו-A-ETH-10 ב-2027-03-13."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "משאלת טבע בלינה ובתחבורה",
-    "decision": "נבחר מלון H-ETH-1",
-    "reason": "לינה ותחבורה בלבד אינן מממשות במלואן את משאלת הטבע של נועה; המענה למשאלה ניתן באמצעות פעילויות הטבע A-ETH-02 (2027-03-12) ו-A-ETH-01 (2027-03-13 ו-2027-03-14)."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "פעילות לא שקטה: מסעדה צמחונית \"הפרדס\" (A-ETH-06) בתאריכים 2027-03-11 ו-2027-03-14",
-    "decision": "נועה משתתפת ב-A-ETH-06 בתאריכים 2027-03-11 ו-2027-03-14 יחד עם כל הקבוצה",
-    "reason": "A-ETH-06 מסומנת כלא שקטה (quiet: false), בניגוד למשאלת השקט של נועה, אך זוהי המסעדה היחידה ברשימת הפעילויות המתאימה לצמחונים (vegetarian_ok: true), ולכן נבחרה כדי לעמוד באילוץ התזונה של איתי ולאפשר ארוחה משותפת לכל הקבוצה."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "פעילות לא שקטה: טיול ג'יפים בהרי אילת (A-ETH-02) בתאריך 2027-03-12",
-    "decision": "נועה משתתפת ב-A-ETH-02 בתאריך 2027-03-12 יחד עם כל הקבוצה",
-    "reason": "A-ETH-02 מסומנת כלא שקטה (quiet: false), בניגוד למשאלת השקט של נועה, אך היא מסווגת כפעילות טבע (category: nature) ולכן תורמת למימוש משאלת הטבע שלה."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "השארה מחוץ לפעילות חיי לילה: בר ומועדון \"אלמוג\" (A-ETH-07) בתאריך 2027-03-12",
-    "decision": "נועה אינה משתתפת ב-A-ETH-07 ב-2027-03-12; דנה, איתי, רן ויעל כן משתתפים",
-    "reason": "A-ETH-07 מסומנת כלא שקטה (quiet: false) ונמצאת בקטגוריית חיי לילה (nightlife), בניגוד למשאלת השקט של נועה; היא הושארה מחוץ לפעילות כדי לאפשר לה ערב שקט בעוד שאיתי ושאר המשתתפים נהנים מבילוי ערב."
-   },
-   {
-    "traveler_id": "noa",
-    "issue": "השארה מחוץ לפעילות חיי לילה: ברים בטיילת - ערב קוקטיילים (A-ETH-10) בתאריך 2027-03-13",
-    "decision": "נועה אינה משתתפת ב-A-ETH-10 ב-2027-03-13; דנה, איתי, רן ויעל כן משתתפים",
-    "reason": "A-ETH-10 מסומנת כלא שקטה (quiet: false) ונמצאת בקטגוריית חיי לילה (nightlife), בניגוד למשאלת השקט של נועה; היא הושארה מחוץ לפעילות כדי לאפשר לה ערב שקט בעוד שאיתי ושאר המשתתפים נהנים מבילוי ערב."
+    "issue": "התאמה לתזונה צמחונית",
+    "decision": "בחירת מסעדה צמחונית \"הפרדס\"",
+    "reason": "המסעדה מתאימה לדרישות התזונה הצמחונית של איתי."
    }
   ],
-  "summary": "תוכנית פעילויות מלאה ל-5 ימים באילת (2027-03-11 עד 2027-03-15) לכל חמשת המטיילים: ביום ההגעה (חמישי, אחרי 13:30) שייט שקיעה וארוחה צמחונית; בשישי טיול ג'יפים בבוקר (בתוך שעות שישי 08:00-14:00) ובילוי בבר-מועדון אלמוג לדנה, איתי, רן ויעל; בשבת שנורקלינג בשמורת חוף האלמוגים (פתוחה בשבת) וערב קוקטיילים בטיילת לדנה, איתי, רן ויעל; בראשון ספא, שנורקלינג נוסף וארוחה צמחונית; ובשני (סיום עד 08:00) ללא פעילויות לפני היציאה לאוטובוס. כל אילוצי השעות, החפיפות, הנגישות של דנה (מקסימום 8 מדרגות בפעילויות שנבחרו) והצמחונות של איתי נשמרים. עלות הפעילויות הכוללת היא 5,150 ש\"ח מתוך יתרה של 6,700 ש\"ח (סה\"כ טיול 15,950 ש\"ח מתוך תקציב קבוצתי 17,500 ש\"ח). עלות הפעילויות של רן היא 1,070 ש\"ח (סה\"כ 3,110 ש\"ח מתוך תקרה של 3,200 ש\"ח, יתרה 90 ש\"ח)."
+  "summary": "המסלול עודכן כך שנוכו החפיפות בפעילויות ב-12 במרץ על ידי הסרת הפעילות הכפולה בספא, והותאמו הנימוקים בנוגע לתקציב ולמגבלות הנוסעים בהתאם להנחיות."
  }
 }

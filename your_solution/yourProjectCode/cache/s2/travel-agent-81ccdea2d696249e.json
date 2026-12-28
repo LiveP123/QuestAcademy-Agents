@@ -1,0 +1,172 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "route",
+  "round": 2,
+  "scenario": {
+   "scenario_id": "s2",
+   "title": "תרחיש 2: סוף שבוע עמוס",
+   "story": "הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-15",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 17500,
+   "abroad_only": false,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 3200,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "relaxes": [],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "budget": {
+   "action": "veto",
+   "violations": [
+    "העלות הקבוצתית 17525 חורגת מהתקציב 17500",
+    "העלות של רן (3385) חורגת מהתקרה האישית (3200)"
+   ]
+  },
+  "critic": {
+   "action": "veto",
+   "issues": [
+    {
+     "source": "tool",
+     "problem": "overlap: נועה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: נועה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: דנה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: דנה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: איתי בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: איתי בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: רן בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: רן בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: יעל בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "overlap: יעל בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12"
+    },
+    {
+     "source": "tool",
+     "problem": "budget: העלות 17525 חורגת מהתקציב 17500"
+    },
+    {
+     "source": "tool",
+     "problem": "budget: העלות האישית של רן (3385) חורגת מהתקרה שלו/ה (3200)"
+    },
+    {
+     "problem": "הנימוק לגבי התקציב של רן שגוי, שכן עלותו בפועל גבוהה מהתקרה האישית שלו.",
+     "quote": "הוזלת העלויות אפשרה להביא את רן לעלות כוללת של 3100 ש\"ח, הנמוכה מתקרת התקציב האישי שלו העומדת על 3200 ש\"ח.",
+     "proof": "budget_report.travelers[3].cost",
+     "source": "model"
+    }
+   ]
+  }
+ },
+ "response": {
+  "messages": [
+   {
+    "to": "destination-logistics",
+    "request": "נמצאה חריגה תקציבית המחייבת התייחסות: \"העלות הקבוצתית 17525 חורגת מהתקציב 17500\" וכן \"העלות של רן (3385) חורגת מהתקרה האישית (3200)\"."
+   },
+   {
+    "to": "itinerary",
+    "request": "נמצאו בעיות חפיפה בפעילויות ובעיות תקציב שעליך לעדכן ולרשום בטרייד-אוף: \"overlap: נועה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: נועה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: דנה בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: דנה בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: איתי בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: איתי בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: רן בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: רן בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", \"overlap: יעל בשתי פעילויות באותו זמן (A-ETH-02, A-ETH-08) ב-2027-03-12\", \"overlap: יעל בשתי פעילויות באותו זמן (A-ETH-06, A-ETH-08) ב-2027-03-12\", וכן \"הנימוק לגבי התקציב של רן שגוי, שכן עלותו בפועל גבוהה מהתקרה האישית שלו.\" (quote: \"הוזלת העלויות אפשרה להביא את רן לעלות כוללת של 3100 ש\"ח, הנמוכה מתקרת התקציב האישי שלו העומדת על 3200 ש\"ח.\")."
+   }
+  ],
+  "summary": "הועברו הודעות תיקון למומחה הלוגיסטיקה והיעדים ומומחה הלו"
+ }
+}

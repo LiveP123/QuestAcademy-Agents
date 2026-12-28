@@ -1,8 +1,8 @@
 {
  "agent": "destination-logistics",
- "model": "gemini-helium",
+ "model": "gemini-3.5-flash-lite",
  "payload": {
-  "mode": "options",
+  "mode": "revise",
   "scenario": {
    "scenario_id": "s2",
    "title": "תרחיש 2: סוף שבוע עמוס",
@@ -592,195 +592,149 @@
     },
     "notes": "בסיסי, ליד כביש ראשי"
    }
+  ],
+  "relaxes": [],
+  "traveler_ids": [
+   "noa",
+   "dana",
+   "itai",
+   "ran",
+   "yael"
+  ],
+  "previous": {
+   "destination": "ETH",
+   "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+   ],
+   "transport": [
+    {
+     "transport_id": "T-ETH-B1",
+     "date": "2027-03-11",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+     ]
+    },
+    {
+     "transport_id": "T-ETH-R1",
+     "date": "2027-03-15",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+     ]
+    }
+   ],
+   "lodging": [
+    {
+     "hotel_id": "H-ETH-2",
+     "check_in": "2027-03-11",
+     "check_out": "2027-03-15",
+     "rooms": [
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "noa",
+        "dana"
+       ]
+      },
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "room_type": "single",
+       "traveler_ids": [
+        "yael"
+       ]
+      }
+     ]
+    }
+   ],
+   "documents": []
+  },
+  "requests": [
+   "נמצאה חריגה תקציבית המחייבת התייחסות: \"העלות הקבוצתית 17525 חורגת מהתקציב 17500\" וכן \"העלות של רן (3385) חורגת מהתקרה האישית (3200)\"."
   ]
  },
  "response": {
-  "options": [
+  "proposal": {
+   "destination": "ETH",
+   "transport": [
+    {
+     "transport_id": "T-ETH-B1",
+     "date": "2027-03-11",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+     ]
+    },
+    {
+     "transport_id": "T-ETH-R1",
+     "date": "2027-03-15",
+     "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+     ]
+    }
+   ],
+   "lodging": [
+    {
+     "hotel_id": "H-ETH-1",
+     "check_in": "2027-03-11",
+     "check_out": "2027-03-15",
+     "rooms": [
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "noa",
+        "dana"
+       ]
+      },
+      {
+       "room_type": "double",
+       "traveler_ids": [
+        "itai",
+        "ran"
+       ]
+      },
+      {
+       "room_type": "single",
+       "traveler_ids": [
+        "yael"
+       ]
+      }
+     ]
+    }
+   ],
+   "documents": []
+  },
+  "tradeoffs": [
    {
-    "destination": "ETH",
-    "assessment": "יעד פנים-ארצי ללא דרישת דרכון או מסמכים, כך שדרכונה של יעל (בתוקף עד 2027-05-20) אינו מהווה מגבלה. נבחרו אוטובוסים (T-ETH-B1 בחמישי ו-T-ETH-B2 בשני) שהם בעלי תעריף לאדם נמוך יותר מהטיסות, ומלון H-ETH-2 הכולל 4 מדרגות (עומד במגבלה של דנה: עד 10 מדרגות) ונמצא במרכז הבילוי, דבר המתאים למשאלה של איתי לחיי לילה אך לא למשאלה של נועה לשקט (מלון H-ETH-1 שקט ובעל 0 מדרגות הוא אפשרות חוקית נוספת אם התקציב יאפשר). אכסניית H-ETH-3 נפסלת עבור דנה בשל 24 מדרגות. רן שובץ בחדר זוגי כדי לחלוק את עלות החדר.",
-    "transport": [
-     {
-      "transport_id": "T-ETH-B1",
-      "date": "2027-03-11",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     },
-     {
-      "transport_id": "T-ETH-B2",
-      "date": "2027-03-15",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     }
-    ],
-    "lodging": [
-     {
-      "hotel_id": "H-ETH-2",
-      "check_in": "2027-03-11",
-      "check_out": "2027-03-15",
-      "rooms": [
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "noa",
-         "dana"
-        ]
-       },
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "ran",
-         "yael"
-        ]
-       },
-       {
-        "room_type": "single",
-        "traveler_ids": [
-         "itai"
-        ]
-       }
-      ]
-     }
-    ],
-    "documents": []
-   },
-   {
-    "destination": "ATH",
-    "assessment": "פסול בגלל אילוץ קשיח: יוון שייכת לאזור שנגן ודורשת דרכון בתוקף לפחות 3 חודשים לאחר היציאה, אך דרכונה של יעל פג ב-2027-05-20 (פחות מ-3 חודשים אחרי 2027-03-11 ו-2027-03-15). מובאת חבילה קונקרטית להערכה בלבד: הטיסות T-ATH-F1 (חמישי) ו-T-ATH-R1 (שני) הן הזולות ביותר לאדם עבור יעד זה. המלון החוקי היחיד הוא H-ATH-2 (3 מדרגות ומעלית, עומד במגבלה של דנה), ואינו שקט. מלונות H-ATH-1 (28 מדרגות) ו-H-ATH-3 (12 מדרגות) חורגים ממגבלת המדרגות של דנה. לא נדרשים מסמכים נוספים מלבד דרכון תקף. רן שובץ בחדר זוגי.",
-    "transport": [
-     {
-      "transport_id": "T-ATH-F1",
-      "date": "2027-03-11",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     },
-     {
-      "transport_id": "T-ATH-R1",
-      "date": "2027-03-15",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     }
-    ],
-    "lodging": [
-     {
-      "hotel_id": "H-ATH-2",
-      "check_in": "2027-03-11",
-      "check_out": "2027-03-15",
-      "rooms": [
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "noa",
-         "dana"
-        ]
-       },
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "ran",
-         "yael"
-        ]
-       },
-       {
-        "room_type": "single",
-        "traveler_ids": [
-         "itai"
-        ]
-       }
-      ]
-     }
-    ],
-    "documents": []
-   },
-   {
-    "destination": "LON",
-    "assessment": "חוקי מבחינת דרכונים ומגבלות נגישות: בבריטניה נדרש דרכון בתוקף עד סוף השהות (2027-03-15), כך שדרכונה של יעל (בתוקף עד 2027-05-20) תקף. נדרש אישור DOC-UK-ETA לכל חמשת המטיילים. נבחרו הטיסות T-LON-F2 (חמישי) ו-T-LON-R2 (שני) שהן בעלות המחיר לאדם הנמוך יותר מבין הטיסות ללונדון. נבחר מלון H-LON-3 (6 מדרגות, עומד במגבלה של דנה, תעריף ללילה נמוך יותר מ-H-LON-1). מלון H-LON-1 (2 מדרגות ומעלית) חוקי גם הוא אך יקר יותר ללילה, ו-H-LON-2 (18 מדרגות) פסול עבור דנה. מלון H-LON-3 אינו שקט (אינו עונה על משאלת השקט של נועה). יש לשים לב שקיימת עלות נוספת של תחבורה מקומית לאדם ליום ואגרה עבור DOC-UK-ETA; נדרשת בדיקת תקציב קבוצתי ושל רן. רן שובץ בחדר זוגי.",
-    "transport": [
-     {
-      "transport_id": "T-LON-F2",
-      "date": "2027-03-11",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     },
-     {
-      "transport_id": "T-LON-R2",
-      "date": "2027-03-15",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     }
-    ],
-    "lodging": [
-     {
-      "hotel_id": "H-LON-3",
-      "check_in": "2027-03-11",
-      "check_out": "2027-03-15",
-      "rooms": [
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "noa",
-         "dana"
-        ]
-       },
-       {
-        "room_type": "double",
-        "traveler_ids": [
-         "ran",
-         "yael"
-        ]
-       },
-       {
-        "room_type": "single",
-        "traveler_ids": [
-         "itai"
-        ]
-       }
-      ]
-     }
-    ],
-    "documents": [
-     {
-      "doc_id": "DOC-UK-ETA",
-      "traveler_ids": [
-       "noa",
-       "dana",
-       "itai",
-       "ran",
-       "yael"
-      ]
-     }
-    ]
+    "traveler_id": "ran",
+    "issue": "חריגה מהתקציב האישי של רן",
+    "decision": "החלפת מלון למלון \"ים סוף\"",
+    "reason": "המעבר למלון זול יותר הפחית את העלות של רן כך שהוא עומד כעת בתקרה האישית של 3200 ש\"ח וגם פתר את החריגה בתקציב הקבוצתי הכולל."
    }
-  ]
+  ],
+  "summary": "בוצע תיקון בהתאם לבקשת התקציב: שונה המלון ל-\"ים סוף\" (H-ETH-1), מה שהוריד את העלויות כך שגם התקציב הקבוצתי וגם התקציב האישי של רן עומדים במגבלות."
  }
 }

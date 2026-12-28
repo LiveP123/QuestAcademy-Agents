@@ -85,7 +85,7 @@ def team_loop(run, choice, draft, relax=(), alt=None):
         out, _ = agents.itinerary(run.sid, choice, dict(
             context, draft_tradeoffs=draft, budget_before_activities=base,
             previous=previous, requests=requests.get("itinerary", [])), cache=run.cache)
-        previous = {"days": out.get("days", []), "tradeoffs": out.get("tradeoffs", [])}
+        previous = {"days": objects(out.get("days")), "tradeoffs": objects(out.get("tradeoffs"))}
         run.log("itinerary", "revise" if round_no > 1 else "propose", out.get("summary", "הציע מסלול"),
                 round_no, to="travel_agent", **extra)
 
@@ -114,14 +114,20 @@ def team_loop(run, choice, draft, relax=(), alt=None):
             "budget": {"action": report["action"], "violations": report["violations"]},
             "critic": {"action": review["action"], "issues": review["issues"]}}, cache=run.cache)
         requests = {}
-        for m in route.get("messages", []):
-            if m.get("to") in OWNERS:
-                requests.setdefault(m["to"], []).append(m.get("request", ""))
+        for m in objects(route.get("messages")):
+            to = str(m.get("to", "")).replace("_", "-")  # both spellings appear in the prompts
+            if to in OWNERS:
+                requests.setdefault(to, []).append(str(m.get("request", "")))
         if not requests:  # a veto is never dropped
             requests = {"itinerary": [i["problem"] for i in review["issues"]] + report["violations"]}
         for target, texts in requests.items():
             run.log("travel_agent", "revise", " | ".join(texts), round_no + 1, to=OWNERS[target], **extra)
     return best if best else (None, failures)
+
+
+def objects(value):
+    """The dicts of a model-made list; anything else is dropped."""
+    return [x for x in value if isinstance(x, dict)] if isinstance(value, list) else []
 
 
 def as_choice(out, dest, ids):
@@ -143,9 +149,14 @@ def solve_feasible(run, options_out, priced):
     ids = [t["id"] for t in run.scn["travelers"]]
     possible = [p["destination"] for p in priced if p["legal_and_affordable"]]
     run.log("travel_agent", "propose", "מעביר את המחירים לבחירת יעד", 1, to="destination_logistics")
-    out, _ = agents.destination_logistics(run.sid, {
-        "mode": "choose", "your_options": options_out.get("options"), "budget_prices": priced}, cache=run.cache)
+    request = {"mode": "choose", "your_options": options_out.get("options"), "budget_prices": priced}
+    out, _ = agents.destination_logistics(run.sid, request, cache=run.cache)
     choice = as_choice(out, None, ids)
+    if choice["destination"] not in possible:
+        problem = f"{choice['destination']} אינו אפשרי. בחר יעד מתוך: {', '.join(possible)}"
+        run.log("travel_agent", "revise", problem, 2, to="destination_logistics")
+        out, _ = agents.destination_logistics(run.sid, dict(request, requests=[problem]), cache=run.cache)
+        choice = as_choice(out, None, ids)
     if choice["destination"] not in possible:
         raise RuntimeError(f"destination agent chose {choice['destination']}, possible: {possible}")
     run.log("destination_logistics", "propose", out.get("summary", choice["destination"]), 1, to="travel_agent")
@@ -217,7 +228,7 @@ def main():
     except QuotaExhausted as e:
         print(f"{run.sid}: QUOTA EXHAUSTED. {str(e)[:400]}")
         sys.exit(3)
-    OUTPUTS.mkdir(exist_ok=True)
+    OUTPUTS.mkdir(parents=True, exist_ok=True)
     for name, obj in (("trip_plan", plan), ("trace", run.trace)):
         (OUTPUTS / f"{name}_{run.sid}.json").write_text(
             json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

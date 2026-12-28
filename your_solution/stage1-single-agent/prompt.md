@@ -1,7 +1,7 @@
 # שלב 1: הסוכן היחיד
 
 ## באיזה כלי ומודל בניתם
-Claude Code (בנייה ותכנון). המודל שמריץ את הסוכן: Gemini (דרך Gemini API), שם המודל: `gemini-helium` (מוגדר ב-`GEMINI_MODEL` בקובץ `.env`).
+Claude Code (בנייה ותכנון). המודל שמריץ את הסוכן: Gemini (דרך Gemini API), שם המודל: `gemini-helium` (ערך `GEMINI_MODEL` בזמן ההרצה של שלב 1).
 
 ## הפרומפט המלא של הסוכן
 You are a travel planner. You receive one trip scenario and the complete world data for a 5-day trip.
