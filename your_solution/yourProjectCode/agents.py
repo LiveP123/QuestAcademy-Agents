@@ -1,5 +1,5 @@
 """The model agents: what each one receives. Used by run_agent.py (alone) and orchestrate.py (team)."""
-from common import call_model, data, hard_checks, scenario, validate
+from common import call_model, data, hard_checks, scenario, validate, wish_checks
 
 
 def calendar(sid):
@@ -42,7 +42,7 @@ def allowed_slots(sid, city, windows):
                 continue
             clock = lambda m: f"{m // 60:02d}:{m % 60:02d}"
             slots.append({
-                "activity_id": a["id"], "earliest_start": clock(opens),
+                "activity_id": a["id"], "quiet": a["quiet"], "earliest_start": clock(opens),
                 "latest_start": clock(closes - a["duration_min"]), "duration_min": a["duration_min"],
                 "not_for": [t["id"] for t in scn["travelers"]
                             if (t["max_steps"] is not None and a["steps"] > t["max_steps"])
@@ -78,6 +78,7 @@ def itinerary(sid, choice, extra=None, cache=None):
 
 def critic(sid, plan, budget_report, relax=(), extra=None, cache=None):
     tool = hard_checks(sid, plan, relax)
+    tool["wish_failures"] = wish_checks(sid, plan, relax)
     city = plan["destination"]
     payload = {"scenario": scenario(sid), "calendar": calendar(sid), "plan": plan, "tool_result": tool,
                "budget_report": budget_report, "rules": data("rules"),
@@ -86,13 +87,15 @@ def critic(sid, plan, budget_report, relax=(), extra=None, cache=None):
     payload.update(extra or {})
     out, model = call_model("critic", payload, cache)
     # The veto on tool failures is enforced here, not left to the model.
-    issues = [{"source": "tool", "problem": f} for f in tool["failures"]]
+    issues = [{"source": "tool", "problem": f} for f in tool["failures"] + tool["wish_failures"]]
     for i in out.get("issues") or []:
         i = dict(i) if isinstance(i, dict) else {"problem": str(i)}
         issues.append(dict(i, problem=str(i.get("problem") or i), source="model"))
     action = "veto" if issues or out.get("action") == "veto" else "approve"
-    return {"agent": "critic", "action": action, "tool_result": tool, "issues": issues,
-            "summary": out.get("summary")}, model
+    summary = out.get("summary")
+    if action == "veto" and out.get("action") != "veto":  # do not print "approved" next to a veto
+        summary = "וטו מבדיקות הקוד: " + " | ".join(i["problem"] for i in issues)
+    return {"agent": "critic", "action": action, "tool_result": tool, "issues": issues, "summary": summary}, model
 
 
 def travel_agent(payload, cache=None):

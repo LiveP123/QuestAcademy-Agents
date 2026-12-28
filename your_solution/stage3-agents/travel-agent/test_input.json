@@ -91,7 +91,22 @@
     "violations": []
   },
   "critic": {
-    "action": "approve",
-    "issues": []
+    "action": "veto",
+    "issues": [
+      {
+        "source": "tool",
+        "problem": "wish: נועה ביקשה/ביקש שקט ומשובצת/משובץ ל-A-ETH-02 (quiet: false). להוציא את noa מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)"
+      },
+      {
+        "source": "tool",
+        "problem": "wish: חסר ב-tradeoffs של noa רישום שA-ETH-06 אינו שקט, עם המילים \"לא נענה\", המזהה והסיבה"
+      },
+      {
+        "problem": "התוכנית אינה כוללת התייחסות לפעילות A-ETH-06 שאינה שקטה עבור הרצון של נועה לשקט",
+        "quote": "נועה רוצה שקט ואיתי רוצה חיי לילה",
+        "proof": "A-ETH-06 quiet: false",
+        "source": "model"
+      }
+    ]
   }
 }

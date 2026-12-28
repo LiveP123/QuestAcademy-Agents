@@ -1,5 +1,5 @@
 """Shared helpers: data loading, the validator's checks, and the Gemini call with retries."""
-import copy, hashlib, importlib.util, json, os, pathlib, sys, time
+import copy, hashlib, importlib.util, json, os, pathlib, re, sys, time
 
 sys.dont_write_bytecode = True  # do not leave __pycache__ next to validate.py
 
@@ -47,6 +47,83 @@ def hard_checks(sid, plan, relax=()):
         fails.append(f"schema: מבנה התוכנית לא תקין ({type(e).__name__}: {e})")
         warns = []
     return {"failures": fails, "warnings": warns}
+
+
+UNMET = r"לא (נענה|נענתה|סופק|סופקה)"
+MET = r"(?<!לא )(סופק|סופקה|נענה|נענתה)"
+
+
+def wish_checks(sid, plan, relax=()):
+    """Wishes checked in code. They are not hard constraints and never make a trip infeasible."""
+    scn, w, out = scenario(sid), world(), []
+    stays = plan.get("lodging") or []
+    items = [i for d in plan.get("days") or [] for i in d.get("items") or []
+             if isinstance(i, dict) and i.get("activity_id") in w.acts]
+
+    def notes_of(tid):
+        return [" ".join(str(x.get(k, "")) for k in ("issue", "decision", "reason"))
+                for x in plan.get("tradeoffs") or [] if isinstance(x, dict) and x.get("traveler_id") == tid]
+
+    def priced(candidate):
+        p, fails = copy.deepcopy(candidate), []
+        p["_relax"] = list(relax)
+        try:
+            total, per_person = validate.compute(w, scn, p, fails)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return None, {}, ["schema"]
+        return total, per_person, [f for f in fails if "budget.total" not in f]
+
+    total, per_person, fails_now = priced(plan)
+    for t in scn["travelers"]:
+        tid, name = t["id"], t["name"]
+        mine = [w.acts[i["activity_id"]] for i in items if tid in i.get("traveler_ids", [])]
+        notes = notes_of(tid)
+
+        if "שקט" in t["wishes"]:
+            loud = {a["id"]: a["category"] != "food" for a in mine if not a["quiet"]}
+            for n, stay in enumerate(stays):
+                h = w.hotels.get(stay.get("hotel_id"))
+                for k, room in enumerate(stay.get("rooms", [])):
+                    if not h or h["quiet"] or tid not in room.get("traveler_ids", []):
+                        continue
+                    loud[h["id"]] = False
+                    for quiet in (q for q in w.hotels.values() if q["city"] == h["city"] and q["quiet"]):
+                        moved = copy.deepcopy(plan)
+                        moved["lodging"][n]["rooms"].pop(k)
+                        moved["lodging"].append(dict(moved["lodging"][n], hotel_id=quiet["id"], rooms=[room]))
+                        if not set(priced(moved)[2]) - set(fails_now):
+                            out.append(f"wish: {name} ביקשה/ביקש שקט ושוהה ב-{h['id']} שאינו שקט. אפשר להעביר את "
+                                       f"החדר שלה/ו ל-{quiet['id']} בלי לשבור אילוץ (תיקון לינה)")
+                            break
+            for item_id, avoidable in sorted(loud.items()):
+                if avoidable:
+                    out.append(f"wish: {name} ביקשה/ביקש שקט ומשובצת/משובץ ל-{item_id} (quiet: false). "
+                               f"להוציא את {tid} מהפעילות (זמן חופשי או פעילות שקטה אינם שוברים אילוץ)")
+                elif not any(item_id in n and re.search(UNMET, n) for n in notes):
+                    out.append(f"wish: חסר ב-tradeoffs של {tid} רישום ש{item_id} אינו שקט, "
+                               f"עם המילים \"לא נענה\", המזהה והסיבה")
+            for n in notes:
+                if "שקט" not in n:
+                    continue
+                if loud and re.search(MET, n):
+                    out.append(f"wish: tradeoff של {tid} טוען שרצון השקט סופק, אבל {', '.join(sorted(loud))} אינם שקטים")
+                absent = [i for i, a in w.acts.items() if i in n and not a["quiet"] and i not in loud]
+                if absent and re.search(UNMET, n):
+                    out.append(f"wish: tradeoff של {tid} טוען שהשקט לא נענה בגלל {', '.join(absent)}, "
+                               f"אבל {tid} לא משתתף/ת שם. למחוק או לתקן")
+
+        if "חיי לילה" in t["wishes"] and total is not None and tid in per_person:
+            if not any(a["category"] == "nightlife" for a in mine):
+                cap = t["personal_budget_ils"]
+                fits = [a["id"] for a in w.acts.values()
+                        if a["city"] == plan.get("destination") and a["category"] == "nightlife"
+                        and (t["max_steps"] is None or a["steps"] <= t["max_steps"])
+                        and ("budget" in relax or (total + a["price_pp"] <= scn["group_budget_ils"]
+                             and (cap is None or per_person[tid] + a["price_pp"] <= cap)))]
+                if fits:
+                    out.append(f"wish: {name} ביקש/ה חיי לילה ואין לו/ה אף פעילות כזו, אף ש-{', '.join(fits)} "
+                               f"נכנסות בתקציב. להוסיף את {tid} לפחות לערב אחד")
+    return out
 
 
 def load_env():

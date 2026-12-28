@@ -1,0 +1,134 @@
+{
+ "agent": "travel-agent",
+ "model": "gemini-3.5-flash-lite",
+ "payload": {
+  "mode": "question",
+  "scenario": {
+   "scenario_id": "s4",
+   "title": "תרחיש 4: דרישות ההנהלה",
+   "story": "ההנהלה אישרה טיול רק אם הוא בחו\"ל, ובתקציב של 17,000 שקל לכל הקבוצה. כולם חייבים להגיע.",
+   "today": "2026-12-20",
+   "trip": {
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-11",
+    "origin": "TLV",
+    "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
+   },
+   "group_budget_ils": 17000,
+   "abroad_only": true,
+   "currency": "ILS",
+   "destinations_allowed": [
+    "ETH",
+    "ATH",
+    "LON"
+   ],
+   "travelers": [
+    {
+     "id": "noa",
+     "name": "נועה",
+     "passport_expires": "2030-08-01",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [
+      "שקט",
+      "טבע"
+     ],
+     "notes": "מארגנת הטיול"
+    },
+    {
+     "id": "dana",
+     "name": "דנה",
+     "passport_expires": "2031-02-15",
+     "max_steps": 10,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "לא יכולה לעלות על יותר מ-10 מדרגות"
+    },
+    {
+     "id": "itai",
+     "name": "איתי",
+     "passport_expires": "2029-11-30",
+     "max_steps": null,
+     "dietary": "vegetarian",
+     "personal_budget_ils": null,
+     "wishes": [
+      "חיי לילה"
+     ],
+     "notes": "צמחוני"
+    },
+    {
+     "id": "ran",
+     "name": "רן",
+     "passport_expires": "2030-05-10",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": 4500,
+     "wishes": [],
+     "notes": "תקציב אישי מוגבל"
+    },
+    {
+     "id": "yael",
+     "name": "יעל",
+     "passport_expires": "2027-05-20",
+     "max_steps": null,
+     "dietary": null,
+     "personal_budget_ils": null,
+     "wishes": [],
+     "notes": "הדרכון פג ב-20 במאי 2027"
+    }
+   ]
+  },
+  "violated_constraints": [
+   "אילת: ההנהלה דורשת יעד בחו\"ל",
+   "אתונה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-11",
+   "לונדון: העלות המינימלית (תחבורה, לינה, מסמכים ותחבורה מקומית, בלי פעילויות) היא 21305 ש\"ח, מעל התקציב 17000"
+  ],
+  "alternatives": [
+   {
+    "alternative": 1,
+    "relaxes": [
+     "everyone_travels"
+    ],
+    "destination": "ATH",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran"
+    ],
+    "total": 14560,
+    "not_travelling": [
+     "יעל"
+    ],
+    "transport_modes": [
+     "flight"
+    ]
+   },
+   {
+    "alternative": 2,
+    "relaxes": [
+     "abroad_only"
+    ],
+    "destination": "ETH",
+    "traveler_ids": [
+     "noa",
+     "dana",
+     "itai",
+     "ran",
+     "yael"
+    ],
+    "total": 14260,
+    "not_travelling": [],
+    "transport_modes": [
+     "bus"
+    ]
+   }
+  ]
+ },
+ "response": {
+  "question_for_human": "התקציב המאושר והדרישות חוסמים את הטיול משום שאין יעד בחו\"ל שעונה על התקציב ודרישות הדרכון של כולם יחד. האפשרות הראשונה היא לטוס לאתונה בטיסה עם נועה, דנה, איתי ורן, בלי יעל? האפשרות השנייה היא לנסוע לאילת באוטובוס עם כל הנוסעים?",
+  "summary": "נבנתה שאלה לנועה המציגה את האילוצים החוסמים ואת שתי החלופות."
+ }
+}

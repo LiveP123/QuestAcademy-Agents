@@ -4,10 +4,10 @@ Usage (from repo root):  py your_solution/yourProjectCode/orchestrate.py s2
 Model answers are cached in yourProjectCode/cache/<scenario>/, so a rerun continues where it stopped.
 Exit code 3 means the Gemini quota is exhausted.
 """
-import json, sys
+import json, pathlib, sys
 
 import agents, budget
-from common import HERE, ROOT, QuotaExhausted, data, scenario
+from common import HERE, ROOT, QuotaExhausted, data, scenario, wish_checks
 
 MAX_ROUNDS = 3
 OUTPUTS = ROOT / "your_solution/outputs"
@@ -19,6 +19,7 @@ class Run:
         self.sid, self.scn = sid, scenario(sid)
         self.cache = HERE / "cache" / sid
         self.trace = []
+        self.comparison = []  # the budget agent's price per destination
 
     def log(self, agent, action, summary, round_no, **extra):
         if not 1 <= round_no <= MAX_ROUNDS:
@@ -61,6 +62,8 @@ def compare(run):
                      + ("" if p["legal_and_affordable"] else " (לא אפשרי: " + ", ".join(p["why_not"]) + ")")
                      for p in priced)
     run.log("budget", "propose", text, 1, to="travel_agent")
+    run.comparison = [{k: p[k] for k in ("destination", "option_base_total", "min_base_total",
+                                         "legal_and_affordable", "why_not")} for p in priced]
     return out, priced
 
 
@@ -68,7 +71,7 @@ def team_loop(run, choice, draft, relax=(), alt=None):
     """Build a plan in up to MAX_ROUNDS rounds. Returns (plan, open critic issues) or (None, failures)."""
     extra = {} if alt is None else {"alternative": alt}
     ids = choice["traveler_ids"]
-    context = {"relaxes": list(relax), "traveler_ids": ids}
+    context = {"relaxes": list(relax), "traveler_ids": ids, "comparison_prices": run.comparison}
     best, previous, requests, failures = None, None, {}, []
     for round_no in range(1, MAX_ROUNDS + 1):
         if requests.get("destination-logistics"):
@@ -96,6 +99,7 @@ def team_loop(run, choice, draft, relax=(), alt=None):
                                                    "amount_to_cut", "activity_costs")}
         out, _ = agents.itinerary(run.sid, choice, dict(
             context, draft_tradeoffs=draft, budget_before_activities=base, budget_feedback=feedback,
+            wish_feedback=wish_checks(run.sid, dict(choice, **previous), relax) if previous else [],
             previous=previous, requests=requests.get("itinerary", [])), cache=run.cache)
         previous = {"days": objects(out.get("days")), "tradeoffs": objects(out.get("tradeoffs"))}
         run.log("itinerary", "revise" if round_no > 1 else "propose", out.get("summary", "הציע מסלול"),
@@ -221,19 +225,32 @@ def solve_infeasible(run, priced):
         notes.append({"alternative": n, "relaxes": option["relaxes"], "destination": plan["destination"],
                       "traveler_ids": ids, "total": plan["budget"]["total"]})
 
-    ask, _ = agents.travel_agent({"mode": "question", "scenario": run.scn, "violated_constraints": violated,
-                                  "alternatives": notes}, cache=run.cache)
-    question = str(ask.get("question_for_human", "")).strip()
-    if not question:
-        raise RuntimeError("travel agent returned no question")
+    names = {t["id"]: t["name"] for t in run.scn["travelers"]}
+    for note in notes:
+        note["not_travelling"] = [names[i] for i in names if i not in note["traveler_ids"]]
+        plan = alternatives[note["alternative"] - 1]
+        world_ = budget.world()
+        note["transport_modes"] = sorted({world_.transport[t["transport_id"]]["mode"] for t in plan["transport"]})
+    request = {"mode": "question", "scenario": run.scn, "violated_constraints": violated, "alternatives": notes}
+    wanted = [f"בלי {n}" for note in notes for n in note["not_travelling"]]
+    for attempt in (1, 2):
+        ask, _ = agents.travel_agent(request, cache=run.cache)
+        question = str(ask.get("question_for_human", "")).strip()
+        wrong = [w for w in wanted if w not in question] + (["בלעדי"] if "בלעדי" in question else [])
+        if question.count("?") and not wrong:
+            break
+        request = dict(request, previous_question=question,
+                       fix=f"Write exactly these phrases: {wanted}. Never use the word בלעדי or בלעדית.")
+    else:
+        raise RuntimeError(f"travel agent question is still unclear: {question}")
     run.log("travel_agent", "escalate", question, 1, to="noa")
     return {"scenario_id": run.sid, "status": "infeasible", "violated_constraints": violated,
             "question_for_human": question, "alternatives": alternatives}
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("usage: orchestrate.py s1|s2|s3|s4")
+    if len(sys.argv) not in (2, 3):
+        sys.exit("usage: orchestrate.py s1|s2|s3|s4 [output folder]")
     run = Run(sys.argv[1])
     try:
         options_out, priced = compare(run)
@@ -244,9 +261,10 @@ def main():
     except QuotaExhausted as e:
         print(f"{run.sid}: QUOTA EXHAUSTED. {str(e)[:400]}")
         sys.exit(3)
-    OUTPUTS.mkdir(parents=True, exist_ok=True)
+    out_dir = pathlib.Path(sys.argv[2]) if len(sys.argv) == 3 else OUTPUTS
+    out_dir.mkdir(parents=True, exist_ok=True)
     for name, obj in (("trip_plan", plan), ("trace", run.trace)):
-        (OUTPUTS / f"{name}_{run.sid}.json").write_text(
+        (out_dir / f"{name}_{run.sid}.json").write_text(
             json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{run.sid}: wrote {plan['status']}")
 
