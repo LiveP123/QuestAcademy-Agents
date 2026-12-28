@@ -1,0 +1,211 @@
+{
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:30",
+          "end": "12:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:30",
+          "end": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "unmet_wishes": [
+    {
+      "traveler_id": "noa",
+      "issue": "ביום שישי 2027-03-12 שובצה לנועה ארוחה במסעדה הצמחונית \"הפרדס\" (A-ETH-06) שאינה מסווגת כשקטה (quiet: false), בניגוד לבקשתה לשקט.",
+      "decision": "להשאיר את נועה בארוחה המשותפת עם כל הקבוצה.",
+      "reason": "אין באילת מסעדות שקטות בקלט, ו\"הפרדס\" היא המסעדה היחידה המתאימה לצמחוניות של איתי ומאפשרת לכל הקבוצה לאכול יחד לפני סגירת יום שישי. שאר הפעילויות של נועה ביום זה (ספא ושייט שקיעה) הן שקטות."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "ביום ראשון 2027-03-14 שובצה לנועה ארוחה נוספת במסעדה הצמחונית \"הפרדס\" (A-ETH-06) שאינה מסווגת כשקטה (quiet: false), בניגוד לבקשתה לשקט.",
+      "decision": "להשאיר את נועה בארוחה המשותפת עם כל הקבוצה.",
+      "reason": "אין באילת מסעדה שקטה וצמחונית כאחד בקלט; השילוב מאפשר לקבוצה לסעוד יחד תוך שמירה על המגבלה התזונתית של איתי, כששאר היום של נועה (ספא ושייט שקיעה) שקט לחלוטין."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "טיול הג'יפים בהרי אילת (A-ETH-02) ביום שישי 2027-03-12 הוא פעילות טבע אך אינו שקט (quiet: false), ולכן נועה לא שובצה אליו.",
+      "decision": "להחליף עבור נועה את טיול הג'יפים בספא השקט (A-ETH-08), ולהבטיח עבורה פעילות טבע שקטה בשנורקלינג (A-ETH-01) בימים חמישי, שבת ושני.",
+      "reason": "נועה ביקשה גם שקט וגם טבע; שנורקלינג בשמורת חוף האלמוגים עונה על שתי המשאלות יחד (nature + quiet), בעוד שטיול הג'יפים סותר את הבקשה לשקט."
+    }
+  ],
+  "_run": {
+    "model": "gemini-helium",
+    "at": "2026-12-28T13:25:23+02:00"
+  }
+}

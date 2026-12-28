@@ -1,0 +1,69 @@
+{
+  "agent": "budget",
+  "action": "approve",
+  "total": 17125,
+  "group_budget": 17500,
+  "group_remaining": 375,
+  "by_category": {
+    "transport": 2800,
+    "lodging": 8400,
+    "activities": 5925,
+    "documents": 0,
+    "local_transport": 0
+  },
+  "travelers": [
+    {
+      "traveler_id": "noa",
+      "cost": 3465,
+      "cap": null,
+      "remaining": null
+    },
+    {
+      "traveler_id": "dana",
+      "cost": 3465,
+      "cap": null,
+      "remaining": null
+    },
+    {
+      "traveler_id": "itai",
+      "cost": 3265,
+      "cap": null,
+      "remaining": null
+    },
+    {
+      "traveler_id": "ran",
+      "cost": 3065,
+      "cap": 3200,
+      "remaining": 135
+    },
+    {
+      "traveler_id": "yael",
+      "cost": 3865,
+      "cap": null,
+      "remaining": null
+    }
+  ],
+  "options": [
+    {
+      "traveler_id": "ran",
+      "activity_id": "A-ETH-07",
+      "price": 90,
+      "traveler_total": 3155,
+      "group_total": 17215,
+      "fits": true
+    },
+    {
+      "traveler_id": "ran",
+      "activity_id": "A-ETH-10",
+      "price": 110,
+      "traveler_total": 3175,
+      "group_total": 17235,
+      "fits": true
+    }
+  ],
+  "violations": [],
+  "_run": {
+    "model": "python (no model)",
+    "at": "2026-12-28T13:20:31+02:00"
+  }
+}
