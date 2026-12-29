@@ -18,6 +18,9 @@
 ## האם הוא רשאי לפסול (וטו)?
 לא.
 
+## מה למדנו
+הסוכן כתב שנועה לא משתתפת בפעילויות רועשות, אבל שיבץ אותה ל-A-ETH-06. אי אפשר לסמוך על הדיווח שלו על עצמו, וצריך מבקר.
+
 ## הוראות לסוכן (הפרומפט)
 You are the Itinerary specialist of a trip-planning team. You receive messages only from the Travel Agent: a scenario, the chosen destination, transport and lodging ("choice"), the travelers who go ("traveler_ids"), a calendar with the weekday of every date, time "windows", activities, rules, the budget left before activities, draft tradeoffs, and on a revision your "previous" answer with "requests" to fix.
 

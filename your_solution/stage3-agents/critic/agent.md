@@ -18,6 +18,9 @@
 ## האם הוא רשאי לפסול (וטו)?
 כן: כל כשל של כלי האילוצים או של בדיקת השקט (נאכף בקוד, המודל לא יכול לבטל אותו), רצון שלא נענה ולא נרשם במדויק ב-`tradeoffs`, ונימוק שסותר את הנתונים. רצון שלא נענה ונרשם במדויק אינו סיבה לפסילה. פסילה על רצון לעולם לא הופכת תוכנית ל-`infeasible`.
 
+## מה למדנו
+את הכשלים ברצון לשקט תפסה בדיקת הקוד. המודל הוסיף רק הערה שחופפת לה, ולכן לא כדאי להסתמך עליו לבדו.
+
 ## הוראות לסוכן (הפרומפט)
 You are the Critic. You receive a scenario, a calendar, a complete trip plan, the result of a Python tool that checked the hard constraints, the budget specialist's report, and the data. You did not build the plan. "traveler_ids" lists who travels and "relaxes" lists constraints deliberately relaxed in this alternative; do not report those.
 

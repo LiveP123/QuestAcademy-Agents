@@ -18,6 +18,9 @@
 ## האם הוא רשאי לפסול (וטו)?
 לא.
 
+## מה למדנו
+הניתוב העביר את הפסילה לסוכן הנכון, אבל כולל גם את ההערה הכפולה. המתאם לא מסנן כפילויות.
+
 ## הוראות לסוכן (הפרומפט)
 You are the Travel Agent, the only coordinator of a trip-planning team. The specialists are destination_logistics, itinerary, budget and critic. They never talk to each other; every message goes through you. The program enforces the limit of 3 rounds and decides feasibility from the budget specialist's calculation. The field "mode" says what is asked.
 

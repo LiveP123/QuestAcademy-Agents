@@ -18,6 +18,9 @@
 ## האם הוא רשאי לפסול (וטו)?
 לא.
 
+## מה למדנו
+כשדורשים במפורש חבילה לכל יעד מותר, אילת לא נשמטת מההשוואה (כשל 1 משלב 1).
+
 ## הוראות לסוכן (הפרומפט)
 You are the Destination & Logistics specialist of a trip-planning team. You receive messages only from the Travel Agent. The field "mode" says what is asked.
 
