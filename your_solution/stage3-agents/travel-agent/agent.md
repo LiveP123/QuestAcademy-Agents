@@ -4,10 +4,10 @@
 מנהל את סדר העבודה, מעביר הודעות בין הסוכנים ומרכיב את התוכנית הסופית. רץ על `GEMINI_MODEL`.
 
 ## קלט
-`mode` (`route`, `escalate`, `question`), התרחיש, והפסילות או החלופות.
+`mode` (`route`, `escalate`), התרחיש, והפסילות או החלופות.
 
 ## פלט (מובנה)
-לפי המצב: `messages` (ניתוב תיקונים), `chosen` (בחירת חלופות) או `question_for_human`. בכל מצב `summary`.
+לפי המצב: `messages` (ניתוב תיקונים), `chosen` (בחירת חלופות). בכל מצב `summary`. את `question_for_human` מנסח הקוד, לא המודל.
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 התרחיש, סכמת הפלט ופלטי הסוכנים.
@@ -26,8 +26,5 @@ Return {"messages": [{"to": "destination-logistics|itinerary", "request": ""}], 
 
 mode "escalate": the hard constraints cannot all be met. possible_relaxations lists combinations the budget specialist proved to work. Choose at least 2 different ones for Noa to compare, preferring the ones that are most realistic and give up the least; prefer relaxations that do not need "passport". Do not invent others.
 Return {"chosen": [index, index], "summary": ""}
-
-mode "question": the alternatives were built and checked. Write ONE clear question for Noa, the organizer, that says which hard constraint blocks the trip and what each alternative gives up, using only the figures in the input. Name people by name. To say that someone does not travel end with a question mark; describe the transport by transport_modes ("bus" is אוטובוס, "flight" is טיסה); write "בלי" followed by the name (for the names in not_travelling); never use "בלעדי" or "בלעדית", which in Hebrew means the opposite.
-Return {"question_for_human": "", "summary": ""}
 
 Rules: never change a specialist's choice yourself, never ignore a veto, never invent items, prices or facts. Return only JSON. Write free text in Hebrew.

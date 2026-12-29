@@ -210,6 +210,31 @@ def solve_feasible(run, options_out, priced):
     return {"scenario_id": run.sid, "status": "feasible", **plan}
 
 
+CITIES = {"ETH": "אילת", "ATH": "אתונה", "LON": "לונדון"}
+MODES = {"bus": "באוטובוס", "flight": "בטיסה"}
+
+
+def question_for_noa(scn, violated, alternatives):
+    """One question for Noa, filled from a template by each alternative's relaxes, names and total."""
+    world_, options = budget.world(), []
+    for alt in alternatives:
+        relax, total = alt["relaxes"], alt["budget"]["total"]
+        out = [t["name"] for t in scn["travelers"] if t["id"] not in alt["traveler_ids"]]
+        modes = sorted({world_.transport[t["transport_id"]]["mode"] for t in alt["transport"]})
+        text = " ".join([CITIES[alt["destination"]], " ו".join(MODES[m] for m in modes),
+                         "בלי " + " ובלי ".join(out) if out else "עם כולם"])
+        gives_up = []
+        if "abroad_only" in relax:
+            gives_up.append('בוויתור על יעד בחו"ל')
+        if "budget" in relax:
+            over = total - scn["group_budget_ils"]
+            gives_up.append(f'בחריגה של {over:,} ש"ח מתקציב הקבוצה' if over > 0 else "בחריגה מתקרה אישית")
+        if "passport" in relax:
+            gives_up.append("בתנאי שיוסדר תוקף הדרכון הנדרש")
+        options.append(", ".join([text] + gives_up) + f' ({total:,} ש"ח)')
+    return f"אי אפשר לקיים את כל האילוצים ({'; '.join(violated)}). מה לבחור: {', או '.join(options)}?"
+
+
 def solve_infeasible(run, priced):
     violated = [r for p in priced for r in p["why_not"]]
     possible = budget.relaxations(run.sid)
@@ -244,24 +269,7 @@ def solve_infeasible(run, priced):
         notes.append({"alternative": n, "relaxes": option["relaxes"], "destination": plan["destination"],
                       "traveler_ids": ids, "total": plan["budget"]["total"]})
 
-    names = {t["id"]: t["name"] for t in run.scn["travelers"]}
-    for note in notes:
-        note["not_travelling"] = [names[i] for i in names if i not in note["traveler_ids"]]
-        plan = alternatives[note["alternative"] - 1]
-        world_ = budget.world()
-        note["transport_modes"] = sorted({world_.transport[t["transport_id"]]["mode"] for t in plan["transport"]})
-    request = {"mode": "question", "scenario": run.scn, "violated_constraints": violated, "alternatives": notes}
-    wanted = [f"בלי {n}" for note in notes for n in note["not_travelling"]]
-    for attempt in (1, 2):
-        ask, _ = agents.travel_agent(request, cache=run.cache)
-        question = str(ask.get("question_for_human", "")).strip()
-        wrong = [w for w in wanted if w not in question] + (["בלעדי"] if "בלעדי" in question else [])
-        if question.count("?") and not wrong:
-            break
-        request = dict(request, previous_question=question,
-                       fix=f"Write exactly these phrases: {wanted}. Never use the word בלעדי or בלעדית.")
-    else:
-        raise RuntimeError(f"travel agent question is still unclear: {question}")
+    question = question_for_noa(run.scn, violated, alternatives)
     run.log("travel_agent", "escalate", question, 1, to="noa")
     return {"scenario_id": run.sid, "status": "infeasible", "violated_constraints": violated,
             "question_for_human": question, "alternatives": alternatives}

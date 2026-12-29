@@ -4,8 +4,8 @@
 מתאם את הצוות: מעביר כל הודעה בין הסוכנים, מחזיר פסילות לתיקון, וכשאי אפשר לעמוד בכל האילוצים, מציג לנועה חלופות ושאלה אחת.
 
 הסוכן בנוי משני חלקים:
-- **קוד** (`yourProjectCode/orchestrate.py`): סדר העבודה, מגבלת הסבבים, ההחלטה אם התרחיש פתיר, וכתיבת ה-`trace`.
-- **מודל** (`GEMINI_MODEL`): ניתוב פסילות, בחירת חלופות וניסוח השאלה לנועה.
+- **קוד** (`yourProjectCode/orchestrate.py`): סדר העבודה, מגבלת הסבבים, ההחלטה אם התרחיש פתיר, ניסוח השאלה לנועה, וכתיבת ה-`trace`.
+- **מודל** (`GEMINI_MODEL`): ניתוב פסילות ובחירת חלופות.
 
 ## הוראות (הפרומפט המלא)
 זה הפרומפט שהקוד שולח. מקורו ב-`../stage3-agents/travel-agent/agent.md`.
@@ -19,11 +19,11 @@ Return {"messages": [{"to": "destination-logistics|itinerary", "request": ""}], 
 mode "escalate": the hard constraints cannot all be met. possible_relaxations lists combinations the budget specialist proved to work. Choose at least 2 different ones for Noa to compare, preferring the ones that are most realistic and give up the least; prefer relaxations that do not need "passport". Do not invent others.
 Return {"chosen": [index, index], "summary": ""}
 
-mode "question": the alternatives were built and checked. Write ONE clear question for Noa, the organizer, that says which hard constraint blocks the trip and what each alternative gives up, using only the figures in the input. Name people by name. To say that someone does not travel end with a question mark; describe the transport by transport_modes ("bus" is אוטובוס, "flight" is טיסה); write "בלי" followed by the name (for the names in not_travelling); never use "בלעדי" or "בלעדית", which in Hebrew means the opposite.
-Return {"question_for_human": "", "summary": ""}
-
 Rules: never change a specialist's choice yourself, never ignore a veto, never invent items, prices or facts. Return only JSON. Write free text in Hebrew.
 ```
+
+## השאלה לנועה
+הקוד מנסח את `question_for_human` (`question_for_noa` ב-`orchestrate.py`) מתבנית: האילוצים שנחסמו, ולכל חלופה היעד, התחבורה, מי לא נוסע (או "עם כולם"), הוויתורים לפי `relaxes` והסכום. המודל לא מנסח אותה.
 
 ## סדר עבודה ותלויות
 1. **יעד ולוגיסטיקה** מציע חבילת תחבורה ולינה לכל יעד מותר.
